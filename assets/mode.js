@@ -1,17 +1,17 @@
 (() => {
   const root = document.documentElement;
-  const button = document.querySelector('.theme-toggle');
+  const button = document.querySelector('.mode-toggle');
   if (!button) return;
   const isDark = () =>
-    (root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    (root.dataset.mode ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
   const sync = () => button.setAttribute('aria-pressed', String(isDark()));
   button.hidden = false;
   sync();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
   button.addEventListener('click', () => {
-    root.dataset.theme = isDark() ? 'light' : 'dark';
+    root.dataset.mode = isDark() ? 'light' : 'dark';
     try {
-      localStorage.setItem('theme', root.dataset.theme);
+      localStorage.setItem('mode', root.dataset.mode);
     } catch {}
     sync();
   });

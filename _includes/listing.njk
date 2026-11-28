@@ -4,23 +4,23 @@ layout: base.njk
 <section class="h-feed">
   <h1 class="p-name">{{ listing.title }}{% if listing.pageNumber > 1 %}, page {{ listing.pageNumber }}{% endif %}</h1>
   {%- if listing.description %}
-  <p class="p-summary tagline">{{ listing.description }}</p>
+  <p class="p-summary my-4 text-muted">{{ listing.description }}</p>
   {%- endif %}
   {%- if listing.document and listing.pageNumber == 1 %}
-  <div class="intro">{{ listing.document.html | safe }}</div>
+  <div class="prose">{{ listing.document.html | safe }}</div>
   {%- endif %}
   <a class="u-url" href="{{ listing.absoluteUrl }}" hidden></a>
-  <ol class="entries">
+  <ol>
     {%- for entry in listing.entries %}
-    <li class="h-entry">
+    <li class="h-entry border-b border-border py-6">
       {%- if entry.named %}
-      <h2 class="p-name"><a href="{{ entry.url }}">{{ entry.title }}</a></h2>
+      <h2 class="p-name mt-0 mb-2"><a class="text-fg no-underline" href="{{ entry.url }}">{{ entry.title }}</a></h2>
       {%- endif %}
       {% include "partials/cites.njk" %}
       {%- if entry.named and entry.summary %}
-      <p class="p-summary">{{ entry.summary }}</p>
+      <p class="p-summary my-4">{{ entry.summary }}</p>
       {%- elif not entry.named %}
-      <div class="e-content">{{ entry.html | safe }}</div>
+      <div class="e-content prose">{{ entry.html | safe }}</div>
       {%- endif %}
       {% include "partials/entry-meta.njk" %}
     </li>
@@ -28,8 +28,8 @@ layout: base.njk
   </ol>
 </section>
 {%- if listing.previous or listing.next %}
-<nav class="pager" aria-label="More posts">
+<nav class="my-8 flex justify-between gap-4" aria-label="More posts">
   {%- if listing.previous %}<a href="{{ listing.previous.url }}" rel="prev">{{ listing.previous.label }}</a>{% endif %}
-  {%- if listing.next %}<a href="{{ listing.next.url }}" rel="next">{{ listing.next.label }}</a>{% endif %}
+  {%- if listing.next %}<a href="{{ listing.next.url }}" rel="next" class="ml-auto text-right">{{ listing.next.label }}</a>{% endif %}
 </nav>
 {%- endif %}

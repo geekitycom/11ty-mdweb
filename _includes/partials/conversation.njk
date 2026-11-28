@@ -3,26 +3,26 @@
   {%- if entry.withheld %}
   <p>This comment is no longer shown.</p>
   {%- else %}
-  <p class="said">
+  <p class="text-[0.9rem] text-muted">
     {%- if entry.author.url %}<a class="p-author h-card" href="{{ entry.author.url }}">{{ entry.author.name }}</a>{% else %}<span class="p-author h-card">{{ entry.author.name }}</span>{% endif %},
     <a class="u-url" href="{{ entry.url }}"><time class="dt-published" datetime="{{ entry.published | date('iso') }}">{{ entry.published | date }}</time></a>
     {%- if entry.source == "webmention" %}, via webmention{% elif entry.source == "activitypub" %}, via the fediverse{% endif %}
   </p>
-  <div class="e-content p-name">{{ entry.content | safe }}</div>
+  <div class="e-content p-name prose">{{ entry.content | safe }}</div>
   {%- endif %}
   {%- if entry.replies.length %}
-  <ol>{% for child in entry.replies %}{{ reply(child) }}{% endfor %}</ol>
+  <ol class="list-decimal pl-5 *:my-4">{% for child in entry.replies %}{{ reply(child) }}{% endfor %}</ol>
   {%- endif %}
 </li>
 {%- endmacro %}
 {%- set talk = entry.conversation %}
 {%- if talk.counts.total or settings.indieweb.webmention %}
-<section class="responses" id="responses" aria-labelledby="responses-heading">
+<section class="mt-12 border-t-2 border-border pt-4" id="responses" aria-labelledby="responses-heading">
   <h2 id="responses-heading">Responses</h2>
   {%- for group in [{ label: "Likes", class: "p-like", people: talk.likes }, { label: "Reposts", class: "p-repost", people: talk.boosts }, { label: "Mentions", class: "p-mention", people: talk.mentions }] %}
   {%- if group.people.length %}
   <h3>{{ group.label }} ({{ group.people.length }})</h3>
-  <ul class="people">
+  <ul class="flex flex-wrap gap-x-4 gap-y-1">
     {%- for entry in group.people %}
     <li class="{{ group.class }} h-cite"><a class="u-url" href="{{ entry.url }}"><span class="p-author h-card">{{ entry.author.name }}</span></a></li>
     {%- endfor %}
@@ -31,14 +31,14 @@
   {%- endfor %}
   {%- if talk.replies.length %}
   <h3>{{ talk.counts.replies | plural({ one: "One reply", other: "# replies" }) }}</h3>
-  <ol class="replies">{% for entry in talk.replies %}{{ reply(entry) }}{% endfor %}</ol>
+  <ol class="list-decimal pl-5 *:my-4">{% for entry in talk.replies %}{{ reply(entry) }}{% endfor %}</ol>
   {%- endif %}
   {%- if settings.indieweb.webmention %}
-  <form class="webmention" action="{{ settings.indieweb.webmention }}" method="post">
+  <form class="mt-6 grid gap-2" action="{{ settings.indieweb.webmention }}" method="post">
     <label for="webmention-source">Wrote a reply on your own site? Send its URL as a <a href="https://indieweb.org/Webmention">webmention</a>.</label>
-    <input id="webmention-source" type="url" name="source" required placeholder="https://your.site/reply/">
+    <input id="webmention-source" class="border border-border bg-bg p-2 text-fg placeholder:text-muted" type="url" name="source" required placeholder="https://your.site/reply/">
     <input type="hidden" name="target" value="{{ entry.absoluteUrl }}">
-    <button type="submit">Send webmention</button>
+    <button class="cursor-pointer justify-self-start border border-fg bg-fg p-2 text-bg" type="submit">Send webmention</button>
   </form>
   {%- endif %}
 </section>

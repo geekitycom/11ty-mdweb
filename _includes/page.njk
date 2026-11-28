@@ -9,7 +9,7 @@ layout: base.njk
   {%- if entry.description %}
   <data class="p-summary" value="{{ entry.description }}"></data>
   {%- endif %}
-  <div class="e-content">
+  <div class="e-content prose">
 {{ content | safe }}
   </div>
   <a class="u-url u-uid" href="{{ entry.absoluteUrl }}" hidden></a>
@@ -18,11 +18,11 @@ layout: base.njk
 </article>
 {% include "partials/backlinks.njk" %}
 {%- for group in entry.archiveMonths %}
-<section class="archive-month">
+<section>
   <h2>{{ group.month }}</h2>
-  <ul>
+  <ul class="list-disc pl-5">
     {%- for post in group.posts %}
-    <li><time datetime="{{ post.date }}">{{ post.date }}</time> <a href="{{ post.url }}">{{ post.label }}</a>{% if post.description %}: {{ post.description }}{% endif %}</li>
+    <li><time class="text-muted" datetime="{{ post.date }}">{{ post.date }}</time> <a href="{{ post.url }}">{{ post.label }}</a>{% if post.description %}: {{ post.description }}{% endif %}</li>
     {%- endfor %}
   </ul>
 </section>
