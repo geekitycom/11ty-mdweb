@@ -14,12 +14,12 @@ layout: base.njk
 {{ content | safe }}
   </div>
   {% include "partials/entry-meta.njk" %}
+  {% include "partials/conversation.njk" %}
 </article>
+{% include "partials/backlinks.njk" %}
 {%- if entry.previous or entry.next %}
 <nav class="pager" aria-label="More posts">
   {%- if entry.previous %}<a href="{{ entry.previous.url }}" rel="prev">Previous: {{ entry.previous.label }}</a>{% endif %}
   {%- if entry.next %}<a href="{{ entry.next.url }}" rel="next">Next: {{ entry.next.label }}</a>{% endif %}
 </nav>
 {%- endif %}
-{% include "partials/backlinks.njk" %}
-{% include "partials/conversation.njk" %}

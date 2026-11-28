@@ -132,6 +132,9 @@ test('posts carry h-entry markup with the author as an h-card', () => {
   assert.doesNotMatch(read(join(SITE, '2026/09/a-short-note/index.html')), /class="p-name"/);
   assert.match(read(join(SITE, '2026/09/reply-to-indieweb/index.html')), /class="u-in-reply-to h-cite" href="https:\/\/indieweb\.org\/Webmention"/);
   assert.match(read(join(SITE, '2026/09/liked-source-namespace/index.html')), /class="u-syndication"/);
+  const article = read(join(SITE, '2026/09/hello-markdown-web/index.html')).split('</article>')[0];
+  assert.match(article, /class="p-comment h-cite"/, 'replies are inside the h-entry');
+  assert.match(article, /class="p-like h-cite"/, 'likes are inside the h-entry');
 });
 
 test('the home page is an h-feed with a representative h-card', () => {
