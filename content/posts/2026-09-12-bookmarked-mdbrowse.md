@@ -1,7 +1,9 @@
 ---
 title: mdbrowse, a browser for the web of Markdown
 date: '2026-09-12T08:45:00Z'
-bookmark-of: https://md.geekity.com/
+bookmark-of:
+  url: https://md.geekity.com/
+  name: mdbrowse
 tags:
   - markdown
 ---

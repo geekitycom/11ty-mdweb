@@ -1,7 +1,11 @@
 ---
 date: '2026-09-10T11:00:00Z'
 permalink: /2026/09/reply-to-indieweb/
-in-reply-to: https://indieweb.org/Webmention
+in-reply-to:
+  url: https://indieweb.org/Webmention
+  name: Webmention
+  site: IndieWeb
+  text: Webmention is a web standard for mentions and conversations across the web.
 tags:
   - indieweb
 ---

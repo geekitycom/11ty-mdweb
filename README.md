@@ -72,7 +72,7 @@ The build reads these front matter keys:
 | `tags`, `categories` | The two taxonomies. |
 | `description` | The summary in feeds, listings and meta tags. |
 | `author` | Defaults to the site's person. |
-| `in-reply-to`, `like-of`, `repost-of`, `bookmark-of`, `rsvp` | The post's kind. See [Post kinds](#post-kinds). |
+| `in-reply-to`, `like-of`, `repost-of`, `bookmark-of`, `rsvp` | The post's kind, and the page it cites. See [Post kinds](#post-kinds) and [Cited pages](#cited-pages). |
 | `photo` | A URL, or a list of `{ url, alt }`. |
 | `syndication` | URLs of copies on other sites. |
 | `syndicate-to` | Ids from `content/_data/syndicationTargets.json`. |
@@ -157,6 +157,37 @@ and to `KINDS`.
 | `repost-of` | repost | `u-repost-of` | Reposted |
 | `like-of` | like | `u-like-of` | Liked |
 | `bookmark-of` | bookmark | `u-bookmark-of` | Bookmarked |
+
+### Cited pages
+
+A cite holds the page's URL, or a map that says what the page is. Everything
+the site shows about the page comes from the post itself:
+
+```yaml
+like-of:
+  url: https://source.scripting.com/
+  name: The source namespace
+  author:
+    name: Dave Winer
+    url: http://scripting.com/
+```
+
+| Field | What it holds |
+| --- | --- |
+| `url` | The cited page. Required. |
+| `name` | Its title. It becomes the link text. |
+| `author` | Who wrote it: a name, or a map of `name`, `url` and `handle` (`user@host`). |
+| `site` | The site it is on, shown when there is no author. |
+| `published` | When it was published, an ISO 8601 date. A reply shows it. |
+| `text` | A short excerpt. A reply shows it as a quote. |
+| `location` | Where a cited event is. |
+| `original` | The post that `url` is a silo copy of. The post cites the original and links the copy too. |
+
+The page prints it as "Liked [The source namespace](…) by Dave Winer", as an
+embedded `h-cite` with the author as an `h-card`. The Markdown, both feed
+bodies and the JSON-LD say the same. With no `name`, the link reads "a post"
+when there is an author, and "a page on" the host when there is not. The
+fields match Geekity CMS, which fills them in when it fetches a cited page.
 
 ### Real-time feed notification
 
@@ -247,8 +278,9 @@ features that need one:
 - Comments: none. Take replies as webmentions.
 - Scheduled posts: a post appears at the first build after its date, so build
   on a schedule.
-- Reply contexts: a reply names its target "a page on host", because the
-  build does not fetch the target's title.
+- Fetching cited pages: the build does not read a page a post cites. Write
+  what you want shown into the post's front matter. See
+  [Cited pages](#cited-pages).
 
 ## Design
 
