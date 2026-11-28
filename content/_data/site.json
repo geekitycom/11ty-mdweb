@@ -19,7 +19,8 @@
     ],
     "footer": [
       { "label": "RSS", "url": "/feed/" },
-      { "label": "Mastodon", "url": "https://mastodon.example/@ada", "rel": "me" }
+      { "label": "Mastodon", "url": "https://mastodon.example/@ada", "rel": "me" },
+      { "label": "Source on GitHub", "url": "https://github.com/geekitycom/11ty-mdweb" }
     ]
   },
   "person": {

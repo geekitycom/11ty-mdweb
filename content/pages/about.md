@@ -11,6 +11,10 @@ HTML. If you are reading this in a web browser, read this page in
 or [BonBon](https://demo.bonbonweb.org/?url=https%3A%2F%2F11ty-mdweb-demo.netlify.app%2Fabout%2Findex.md)
 to see the Markdown version.
 
+The source is on GitHub at
+[geekitycom/11ty-mdweb](https://github.com/geekitycom/11ty-mdweb). Clone it to
+start a site of your own.
+
 ## A site for the web of Markdown
 
 Dave Winer's [charter for BonBon](https://github.com/scripting/bonBon/blob/main/docs/charter.md)
