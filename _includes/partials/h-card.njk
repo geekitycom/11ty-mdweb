@@ -1,7 +1,7 @@
 {%- set person = settings.person -%}
 <div class="h-card author-card">
-  {%- if person.photo %}
-  <img class="u-photo" src="{{ person.photo }}" alt="" width="48" height="48">
+  {%- if person.photoPath %}
+  <img class="u-photo" src="{{ person.photoPath }}" alt="" width="48" height="48">
   {%- endif %}
   <p>
     <a class="u-url u-uid p-name" href="{{ person.url }}">{{ person.name }}</a>
