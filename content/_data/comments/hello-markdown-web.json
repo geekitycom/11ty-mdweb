@@ -1,0 +1,38 @@
+{
+  "post": "/2026/09/hello-markdown-web/",
+  "comments": [
+    {
+      "id": "0199a000-0000-7000-8000-000000000001",
+      "source": "webmention",
+      "kind": "reply",
+      "status": "approved",
+      "author": {
+        "name": "Grace Example",
+        "url": "https://grace.example/",
+        "avatar": null
+      },
+      "content": {
+        "markdown": "Reading this in [mdbrowse](https://md.geekity.com/) works nicely.",
+        "html": "<p>Reading this in <a href=\"https://md.geekity.com/\">mdbrowse</a> works nicely.</p>"
+      },
+      "submitted": "2026-09-02T10:00:00.000Z",
+      "inReplyTo": null,
+      "url": "https://grace.example/2026/09/reading-markdown/"
+    },
+    {
+      "id": "0199a000-0000-7000-8000-000000000002",
+      "source": "webmention",
+      "kind": "like",
+      "status": "approved",
+      "author": {
+        "name": "Lin Example",
+        "url": "https://lin.example/",
+        "avatar": null
+      },
+      "content": { "markdown": "", "html": "" },
+      "submitted": "2026-09-02T11:00:00.000Z",
+      "inReplyTo": null,
+      "url": "https://lin.example/likes/42/"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Markdown Web Starter",
+  "tagline": "A static site that speaks HTML and Markdown",
+  "url": "https://example.com",
+  "postsPerPage": 10,
+  "feedSize": 20,
+  "feedUpdatePeriod": "daily",
+  "feedUpdateFrequency": 1,
+  "timezone": "America/Chicago",
+  "language": "en",
+  "tagBase": "tag",
+  "categoryBase": "category",
+  "wikiBase": "wiki",
+  "menus": {
+    "primary": [
+      { "label": "Home", "url": "/" },
+      { "label": "About", "url": "/about/" },
+      { "label": "Archive", "url": "/archive/" }
+    ],
+    "footer": [
+      { "label": "RSS", "url": "/feed/" },
+      { "label": "Mastodon", "url": "https://mastodon.example/@ada", "rel": "me" }
+    ]
+  },
+  "person": {
+    "name": "Ada Example",
+    "photo": "/uploads/2026/09/avatar.svg",
+    "note": "Writes about the open web, Markdown and small tools.",
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/ada-example" }
+    ]
+  },
+  "indieweb": {
+    "webmention": "",
+    "pingback": "",
+    "indieauthMetadata": "",
+    "authorizationEndpoint": "",
+    "tokenEndpoint": ""
+  }
+}
