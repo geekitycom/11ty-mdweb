@@ -81,6 +81,13 @@
     }
   }
 
+  p,
+  li,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
   a {
     color: var(--color-accent);
     text-decoration-line: underline;
