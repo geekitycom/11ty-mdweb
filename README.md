@@ -2,9 +2,9 @@
 
 An [Eleventy](https://www.11ty.dev) 3 starter for a static site written in
 Markdown. Every page is published twice: as HTML for browsers and as Markdown
-for Markdown browsers and language models. The site is IndieWeb-ready and
-builds the same `content/` directory that [Geekity CMS](https://github.com/geekitycom/cms)
-serves.
+for Markdown browsers and language models. The site is IndieWeb-ready, and
+its content directory is also a [Geekity CMS](https://github.com/geekitycom/cms)
+content directory, though you never need the CMS to use it.
 
 ```sh
 npm install
@@ -30,43 +30,39 @@ You need Node.js 22 or later.
 | `/404.html`, `/404.md` | The not-found page. |
 | `_headers`, `_redirects`, `.htaccess` | Host config. See [Deploying](#deploying). |
 
-## Content and Geekity CMS
+## Content
 
-The `content/` directory has the CMS's layout, and you can move it between
-this starter and the CMS. Neither side needs a conversion.
+Everything you write lives in `content/`:
 
 ```
 content/
-  _data/site.json         settings, the same keys the CMS writes
-  _data/comments/         comments and webmentions the CMS stored (optional)
+  _data/site.json         the site's settings
+  _data/comments/         stored comments and webmentions (optional)
   posts/                  dated posts, default URL /{yyyy}/{mm}/{slug}/
   pages/                  pages, default URL /{slug}/
   wiki/                   wiki pages, URL /{wikiBase}/{slug}/
   uploads/                files, copied to /uploads/
 ```
 
-`eleventy.config.js` is the CMS's own
-[`eleventy.config.example.js`](https://github.com/geekitycom/cms/blob/main/packages/cms/docs/eleventy.config.example.js)
-with this starter's changes marked `11ty-mdweb:`. It keeps every CMS rule:
+The build follows these rules:
 
 - `draft: true` hides a document. `BUILD_DRAFTS=1` builds drafts anyway.
 - `visibility: unlisted` builds the page and its Markdown, but leaves the page
   out of every listing, feed, sitemap and `llms.txt`.
 - A post dated in the future waits for a build after its date.
   `BUILD_SCHEDULED=1` builds it anyway.
-- A file with no `permalink` gets the CMS default.
+- A file with no `permalink` gets the default URL above.
 - `homepage` and `postsPage` in `site.json` put a page at `/` and the post
   listing on a page of its own.
 - `content/_trash/` is not built. Markdown is not run through a template
   engine.
 
-The theme lives in `_includes/` beside `content/`, not inside it. The build
-ignores templates inside `content/`, so a CMS content directory that carries
-its own `_includes/` still builds with this theme.
+The theme lives in `_includes/` beside `content/`, not inside it, so
+`content/` holds nothing but content.
 
 ### Front matter
 
-The starter reads the CMS's front matter keys:
+The build reads these front matter keys:
 
 | Key | Effect |
 | --- | --- |
@@ -82,36 +78,6 @@ The starter reads the CMS's front matter keys:
 | `syndicate-to` | Ids from `content/_data/syndicationTargets.json`. |
 | `archive: true` | On a page, lists every post by month. |
 | `lang` | The post's language, when it is not the site's. |
-
-### How close the output is to the CMS
-
-The Markdown follows the CMS's "The Markdown" spec. The front matter is the
-file's front matter plus `home`, `previous`, `next` and `feeds`. Then come the
-header, the body and the footer. The body's links to the site's own pages point
-at their `.md` URLs. External links, images, code, raw HTML and URLs that have
-no Markdown, such as `/feed/`, stay as written.
-
-The RSS items carry the CMS's elements: `title`, `link`, `guid`, `pubDate`,
-`dc:creator`, `category`, `description`, `content:encoded`,
-`source:markdown` and `source:inReplyTo`.
-
-A build was compared with the CMS serving the same content. It differs where a
-static site cannot do the same thing, and where this starter adds to it:
-
-- There is no comments feed, comment form or contact form, so the Markdown
-  footer lists no comments feeds and no form links. Feed items have no
-  `comments` or `wfw:commentRss`.
-- The CMS pings the notify server the moment a post is saved. This starter
-  pings after a deploy, with `npm run ping-feeds`. See
-  [Real-time feed notification](#real-time-feed-notification).
-- The CMS names authors from user accounts in `data/users.json`. This starter
-  names them from the `person` block in `site.json`. The Markdown therefore
-  has a "Written by" line and a bio on the home page.
-- `llms.txt` has no MCP line, and there is no Gemini, JSON or search
-  representation.
-- The source namespace is declared as `http://source.scripting.com/`, as its
-  spec writes it. The CMS writes `https://`. Readers, mdbrowse among them,
-  accept both.
 
 ## Reading the site in mdbrowse
 
@@ -131,7 +97,6 @@ and open `http://localhost:8080/`.
 ## IndieWeb
 
 Most of this works with no setup. Settings go in `content/_data/site.json`.
-The CMS keeps keys it does not know when it saves the file.
 
 ```json
 {
@@ -160,8 +125,8 @@ The CMS keeps keys it does not know when it saves the file.
 | h-feed | Every listing is an `h-feed` of `h-entry` items. |
 | Webmention and pingback | When `indieweb.webmention` and `indieweb.pingback` are set, every page has a `rel="webmention"` and a `rel="pingback"` link. Each post also gets a form that sends a webmention by hand. [webmention.io](https://webmention.io) gives you both URLs. |
 | Showing webmentions | Set `WEBMENTION_IO_TOKEN` when you build. The build fetches your mentions from webmention.io and caches them for an hour in `.cache/`. Replies, likes, reposts and mentions show under each post as `h-cite`s. Without the token, the build does not fetch. |
-| Stored comments | Comments and webmentions that the CMS stored in `content/_data/comments/{slug}.json` show the same way. The two sources are merged, and a source URL appears once. |
-| IndieAuth | When set, the home page has `rel="indieauth-metadata"`, `rel="authorization_endpoint"` and `rel="token_endpoint"`. Use a hosted server, such as indieauth.com, or the CMS. |
+| Stored comments | Comments and webmentions stored in `content/_data/comments/{slug}.json` show the same way. The two sources are merged, and a source URL appears once. |
+| IndieAuth | When set, the home page has `rel="indieauth-metadata"`, `rel="authorization_endpoint"` and `rel="token_endpoint"`. Use a hosted IndieAuth server. |
 | Backlinks | Each page lists the site's posts and pages that link to it. |
 | Feeds | RSS, Atom and JSON Feed, each linked with `rel="alternate"` from every page. |
 | Discovery | Every page links its Markdown and the home page links `/llms.txt` with `rel="describedby"`. Each page has `rel="canonical"`, OpenGraph and Twitter card meta tags. |
@@ -198,7 +163,7 @@ and to `KINDS`.
 The feeds advertise an [rssCloud](https://rpc.rsscloud.io/docs) and
 [WebSub](https://www.w3.org/TR/websub/) server, so a feed reader can be told
 about a new post instead of waiting for its next poll. One key in `site.json`
-controls it, as in the CMS:
+controls it:
 
 | `notifyServer` | Result |
 | --- | --- |
@@ -234,6 +199,42 @@ fingerprints in Netlify's build cache. On another host, run
 `npm run ping-feeds` after deploying, and keep `.cache/rsscloud.json` between
 runs.
 
+### Sending webmentions
+
+When a post links to another site, that site can be told with a webmention.
+A receiver fetches the post to check the link, so this runs after the deploy
+is live:
+
+```sh
+npm run send-webmentions                     # send for posts that changed
+npm run send-webmentions -- --dry-run        # list what it would send
+npm run send-webmentions -- --resend <url>   # send one post's again
+```
+
+Only posts send, never pages. A post's targets, in order, are the page it
+replies to, what it likes, reposts or bookmarks, the external links in its
+body, and the syndication targets it selects. Links to the site's own pages,
+with or without `www.`, send nothing. For each target the script looks for an
+endpoint in the `Link` header, then in the first `<link>` or `<a>` with
+`rel="webmention"`, and posts `source` and `target` to it. It fetches only
+public addresses, on every redirect. `WEBMENTION_ALLOW_PRIVATE=true` lifts
+that for local testing.
+
+The build lists every post and its targets in `.cache/webmention-sources.json`.
+The script keeps what it sent in `.cache/webmentions-sent.json` and sends for
+a post only when the post is new or has changed. An edited post also notifies
+the pages it no longer links to, and a post that is gone notifies every page it
+linked to, so they can drop the mention. The first run, with no record, sends
+for the newest listed post only, so a first deploy does not notify every page
+the archive ever linked to. A target that answers with the address of its copy,
+as Bridgy Publish and IndieNews do, is logged. Add that address to the post's
+`syndication` front matter to show it.
+
+Set `"webmentionsSend": false` in `site.json` to turn sending off. On Netlify,
+`plugins/netlify-plugin-send-webmentions` runs the script after each
+production deploy and keeps the record in the build cache. On another host,
+run it after deploying and keep `.cache/webmentions-sent.json` between runs.
+
 ### What a static site cannot do
 
 A static site has no server to receive a request. Use these services for the
@@ -241,17 +242,13 @@ features that need one:
 
 - Receiving webmentions and pingbacks: use [webmention.io](https://webmention.io).
   It stores them, and the build shows them.
-- Sending webmentions when you publish: run
-  [webmention.app](https://webmention.app) or
-  [`@remy/webmention`](https://github.com/remy/wm) after each deploy, against
-  `/feed/`.
 - Micropub publishing: use a hosted Micropub server that commits to your
   repository, or run Geekity CMS on the same `content/`.
-- Comments: none. Take replies as webmentions, or run the CMS.
+- Comments: none. Take replies as webmentions.
 - Scheduled posts: a post appears at the first build after its date, so build
   on a schedule.
-- Reply contexts: a reply names its target "a page on host". The CMS fetches
-  the target's title, and a static build does not.
+- Reply contexts: a reply names its target "a page on host", because the
+  build does not fetch the target's title.
 
 ## Design
 
@@ -280,12 +277,58 @@ config for three kinds of host:
   directory indexes, and set the types as above. mdbrowse also accepts a `.md`
   file served as `text/plain`.
 
+After a deploy is live, run `npm run ping-feeds` and
+`npm run send-webmentions`. On Netlify, `netlify.toml` runs both for each
+production deploy.
+
 Set `url` in `site.json` to the site's address. Absolute URLs in feeds,
 JSON-LD and the sitemap use it.
 
 `npm start` serves the feeds at their URLs too. A middleware in
 `lib/plugin.js` maps `/feed/` to `feed/index.xml`, which the Eleventy dev
 server does not do by itself.
+
+## Geekity CMS compatibility
+
+You can ignore this section unless you use [Geekity CMS](https://github.com/geekitycom/cms).
+The `content/` directory has the CMS's layout, so you can move it between
+this starter and the CMS, in either direction, without converting anything.
+
+`eleventy.config.js` started as the CMS's
+[`eleventy.config.example.js`](https://github.com/geekitycom/cms/blob/main/packages/cms/docs/eleventy.config.example.js),
+and this starter's changes are marked `11ty-mdweb:`. The build ignores
+templates inside `content/`, so a CMS content directory that carries its own
+`_includes/` still builds with this theme. `site.json` uses the CMS's keys,
+and the CMS keeps the `person` and `indieweb` blocks this starter adds.
+
+
+The Markdown follows the CMS's "The Markdown" spec. The front matter is the
+file's front matter plus `home`, `previous`, `next` and `feeds`. Then come the
+header, the body and the footer. The body's links to the site's own pages point
+at their `.md` URLs. External links, images, code, raw HTML and URLs that have
+no Markdown, such as `/feed/`, stay as written.
+
+The RSS items carry the CMS's elements: `title`, `link`, `guid`, `pubDate`,
+`dc:creator`, `category`, `description`, `content:encoded`,
+`source:markdown` and `source:inReplyTo`.
+
+A build was compared with the CMS serving the same content. It differs where a
+static site cannot do the same thing, and where this starter adds to it:
+
+- There is no comments feed, comment form or contact form, so the Markdown
+  footer lists no comments feeds and no form links. Feed items have no
+  `comments` or `wfw:commentRss`.
+- The CMS pings the notify server the moment a post is saved. This starter
+  pings after a deploy, with `npm run ping-feeds`. See
+  [Real-time feed notification](#real-time-feed-notification).
+- The CMS names authors from user accounts in `data/users.json`. This starter
+  names them from the `person` block in `site.json`. The Markdown therefore
+  has a "Written by" line and a bio on the home page.
+- `llms.txt` has no MCP line, and there is no Gemini, JSON or search
+  representation.
+- The source namespace is declared as `http://source.scripting.com/`, as its
+  spec writes it. The CMS writes `https://`. Readers, mdbrowse among them,
+  accept both.
 
 ## Layout of the code
 
@@ -302,6 +345,9 @@ server does not do by itself.
 | `lib/notify.js` | The notify server's endpoints, and the feed pings. |
 | `scripts/ping-feeds.js` | Pings the notify server about the feeds that changed. |
 | `plugins/netlify-plugin-rsscloud/` | Runs that script after a Netlify production deploy. |
+| `lib/webmention-send.js` | Finds each post's targets and their endpoints, and sends webmentions. |
+| `scripts/send-webmentions.js` | Sends webmentions for the posts that changed. |
+| `plugins/netlify-plugin-send-webmentions/` | Runs that script after a Netlify production deploy. |
 | `lib/post-kinds.js` | The table of post kinds. |
 | `lib/jsonld.js` | The JSON-LD. |
 | `lib/webmentions.js` | Fetches mentions from webmention.io. |

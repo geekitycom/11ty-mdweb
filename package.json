@@ -2,7 +2,7 @@
   "name": "11ty-mdweb",
   "version": "0.1.0",
   "private": true,
-  "description": "An Eleventy starter for a Markdown-first, IndieWeb-ready static site that builds a Geekity CMS content directory.",
+  "description": "An Eleventy starter for a Markdown-first, IndieWeb-ready static site.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -11,6 +11,7 @@
     "build": "eleventy",
     "start": "eleventy --serve",
     "ping-feeds": "node scripts/ping-feeds.js",
+    "send-webmentions": "node scripts/send-webmentions.js",
     "test": "node --test test/",
     "pretest": "eleventy --quiet"
   },
