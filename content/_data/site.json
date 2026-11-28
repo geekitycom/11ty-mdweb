@@ -1,7 +1,7 @@
 {
   "title": "Markdown Web Starter",
   "tagline": "A static site that speaks HTML and Markdown",
-  "url": "https://11ty-mdweb-demo.geekity.com",
+  "url": "https://11ty-mdweb-demo.netlify.app",
   "postsPerPage": 10,
   "feedSize": 20,
   "feedUpdatePeriod": "daily",
