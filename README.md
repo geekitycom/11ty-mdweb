@@ -101,8 +101,9 @@ static site cannot do the same thing, and where this starter adds to it:
 - There is no comments feed, comment form or contact form, so the Markdown
   footer lists no comments feeds and no form links. Feed items have no
   `comments` or `wfw:commentRss`.
-- The RSS channel has no `cloud` and no `source:cloud`, because nothing pings
-  rssCloud when a static site is deployed.
+- The CMS pings the notify server the moment a post is saved. This starter
+  pings after a deploy, with `npm run ping-feeds`. See
+  [Real-time feed notification](#real-time-feed-notification).
 - The CMS names authors from user accounts in `data/users.json`. This starter
   names them from the `person` block in `site.json`. The Markdown therefore
   has a "Written by" line and a bio on the home page.
@@ -192,6 +193,47 @@ and to `KINDS`.
 | `like-of` | like | `u-like-of` | Liked |
 | `bookmark-of` | bookmark | `u-bookmark-of` | Bookmarked |
 
+### Real-time feed notification
+
+The feeds advertise an [rssCloud](https://rpc.rsscloud.io/docs) and
+[WebSub](https://www.w3.org/TR/websub/) server, so a feed reader can be told
+about a new post instead of waiting for its next poll. One key in `site.json`
+controls it, as in the CMS:
+
+| `notifyServer` | Result |
+| --- | --- |
+| missing | `https://rpc.rsscloud.io` |
+| a URL | that server |
+| `""` | off: no elements, no headers, no pings |
+
+From that URL the build derives `{notifyServer}/pleaseNotify`,
+`{notifyServer}/websub` and `{notifyServer}/ping`. The RSS channel carries
+`<cloud>`, `<source:cloud>` and `<atom:link rel="hub">`. The Atom feed carries
+`source:cloud` and `rel="hub"`. JSON Feed carries `hubs`. `_headers` sends
+WebSub's `Link: rel="hub"` and `rel="self"` header on every feed.
+
+A reader is notified only after the site pings the server, so run this once the
+deploy is live:
+
+```sh
+npm run ping-feeds              # ping the feeds that changed
+npm run ping-feeds -- --dry-run # list them without pinging
+npm run ping-feeds -- --all     # ping every feed
+```
+
+The script compares each built feed with its fingerprint from the last ping,
+stored in `.cache/rsscloud.json`, and posts `url={feed}` to `/ping` for each
+feed that changed. That includes the feeds of the tags a post joined or left.
+With no stored fingerprints, it pings the three site feeds only. Pings are
+best effort: each has ten seconds, and a failure is logged and retried on the
+next run, never thrown.
+
+On Netlify, `netlify.toml` runs the local plugin in
+`plugins/netlify-plugin-rsscloud` after each production deploy. It keeps the
+fingerprints in Netlify's build cache. On another host, run
+`npm run ping-feeds` after deploying, and keep `.cache/rsscloud.json` between
+runs.
+
 ### What a static site cannot do
 
 A static site has no server to receive a request. Use these services for the
@@ -257,6 +299,9 @@ server does not do by itself.
 | `lib/feeds.js` | RSS, Atom and JSON Feed. |
 | `lib/discovery.js` | `llms.txt`, `sitemap.xml` and `robots.txt`. |
 | `lib/hosting.js` | `_headers`, `_redirects` and `.htaccess`. |
+| `lib/notify.js` | The notify server's endpoints, and the feed pings. |
+| `scripts/ping-feeds.js` | Pings the notify server about the feeds that changed. |
+| `plugins/netlify-plugin-rsscloud/` | Runs that script after a Netlify production deploy. |
 | `lib/post-kinds.js` | The table of post kinds. |
 | `lib/jsonld.js` | The JSON-LD. |
 | `lib/webmentions.js` | Fetches mentions from webmention.io. |

@@ -10,6 +10,7 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve",
+    "ping-feeds": "node scripts/ping-feeds.js",
     "test": "node --test test/",
     "pretest": "eleventy --quiet"
   },
