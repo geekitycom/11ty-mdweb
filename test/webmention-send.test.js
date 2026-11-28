@@ -5,6 +5,8 @@ import { test } from 'node:test';
 
 import { discoverEndpoint, externalTarget, planSends, sendWebmention } from '../lib/webmention-send.js';
 
+const BASE = JSON.parse(readFileSync(new URL('../content/_data/site.json', import.meta.url))).url;
+
 /** A local site whose routes answer with [status, headers, body]. Records every POST. */
 async function serve(routes) {
   const posts = [];
@@ -27,7 +29,7 @@ test('the build lists posts only, reply target first, without the site\'s own li
   assert.ok(sources.every((post) => post.source.includes('/2026/')), 'pages send nothing');
   const reply = sources.find((post) => post.source.endsWith('/reply-to-indieweb/'));
   assert.equal(reply.targets[0], 'https://indieweb.org/Webmention');
-  assert.ok(sources.every((post) => post.targets.every((target) => !target.startsWith('https://example.com/'))));
+  assert.ok(sources.every((post) => post.targets.every((target) => new URL(target).hostname !== new URL(BASE).hostname)));
 });
 
 test('a link to the site itself, with or without www, is not a target', () => {

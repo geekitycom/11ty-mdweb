@@ -78,7 +78,7 @@ test('the RSS feed is well-formed RSS 2.0 that mdbrowse reads, with source:markd
 
 test('source:markdown makes the site\'s own URLs absolute and keeps them HTML URLs', () => {
   const note = feed.items.find((item) => item.link.endsWith('/a-short-note/'));
-  assert.match(note.markdown, /\(https:\/\/example\.com\/2026\/09\/hello-markdown-web\/\)/);
+  assert.ok(note.markdown.includes(`(${new URL('/2026/09/hello-markdown-web/', BASE).href})`));
 });
 
 test('the other feeds and the sitemap are well-formed', () => {

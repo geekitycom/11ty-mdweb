@@ -9,6 +9,7 @@ import { changedFeeds, notifyEndpoints, notifyServerOf, pingFeeds } from '../lib
 
 const SITE = new URL('../_site/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, SITE), 'utf8');
+const BASE = JSON.parse(readFileSync(new URL('../content/_data/site.json', import.meta.url))).url;
 
 test('notifyServer follows the CMS rule: missing is rpc.rsscloud.io, empty is off', () => {
   assert.equal(notifyServerOf({}).ping, 'https://rpc.rsscloud.io/ping');
@@ -33,7 +34,7 @@ test('every feed format advertises the notify server', () => {
   assert.ok([rss['atom:link']].flat().some((link) => link['@rel'] === 'hub' && link['@href'] === 'https://rpc.rsscloud.io/websub'));
   assert.match(read('feed/atom/index.atom'), /<link rel="hub" href="https:\/\/rpc\.rsscloud\.io\/websub"\/>/);
   assert.deepEqual(JSON.parse(read('feed/json/index.json')).hubs, [{ type: 'WebSub', url: 'https://rpc.rsscloud.io/websub' }]);
-  assert.match(read('_headers'), /Link: <https:\/\/rpc\.rsscloud\.io\/websub>; rel="hub", <https:\/\/example\.com\/feed\/>; rel="self"/);
+  assert.ok(read('_headers').includes(`Link: <https://rpc.rsscloud.io/websub>; rel="hub", <${new URL('/feed/', BASE).href}>; rel="self"`));
 });
 
 test('only changed feeds ping, and a first run pings only the site feeds', () => {
