@@ -51,9 +51,16 @@ instead.
 ## Also on the IndieWeb
 
 The HTML carries microformats and JSON-LD, so other sites can read who wrote a
-post and what it replies to, likes or bookmarks. Replies come in as
-webmentions and show under each post. The feeds tell rssCloud and WebSub
-subscribers when something new is published.
+post and what it replies to, likes or bookmarks. After each deploy, the site
+sends webmentions to the pages its new posts link to, and tells an rssCloud
+and WebSub server which feeds changed, so subscribers hear about new posts
+without waiting for their next poll.
+
+A static site has no server to receive webmentions, so it can't take replies
+on its own. A site built from the starter can use a hosted receiver such as
+[webmention.io](https://webmention.io), and the next build shows what it
+received under each post. This demo has no receiver set up. The like and the
+reply under the first post are sample data.
 
 ## Who writes this
 
