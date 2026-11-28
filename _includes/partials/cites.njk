@@ -1,6 +1,5 @@
 {%- for cite in entry.cites %}
-<p class="my-4 text-muted italic">{{ cite.verb }} <a class="{{ cite.mf2 }} h-cite" href="{{ cite.url }}">{{ cite.name }}</a>
-{%- if cite.property == "in-reply-to" and entry.rsvp %} <data class="p-rsvp" value="{{ entry.rsvp }}"></data>{% endif %}</p>
+{{ cite | citeHtml(entry.rsvp, { block: "my-4", line: "text-muted", quote: "mt-2 border-l-2 border-border pl-4 italic text-muted" }) | safe }}
 {%- endfor %}
 {%- for photo in entry.photos %}
 <figure class="my-6"><img class="u-photo" src="{{ photo.url }}" alt="{{ photo.alt }}"></figure>
