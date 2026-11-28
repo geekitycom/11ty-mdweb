@@ -6,8 +6,9 @@ description: How this site takes part in the web of Markdown.
 
 This is the demo of 11ty-mdweb, an [Eleventy](https://www.11ty.dev/) starter
 for a site that is written in Markdown and published as Markdown as well as
-HTML. If you are reading this in a web browser,
-[read this page in mdbrowse](https://md.geekity.com/?url=https%3A%2F%2F11ty-mdweb-demo.netlify.app%2Fabout%2Findex.md)
+HTML. If you are reading this in a web browser, read this page in
+[mdbrowse](https://md.geekity.com/?url=https%3A%2F%2F11ty-mdweb-demo.netlify.app%2Fabout%2Findex.md)
+or [BonBon](https://demo.bonbonweb.org/?url=https%3A%2F%2F11ty-mdweb-demo.netlify.app%2Fabout%2Findex.md)
 to see the Markdown version.
 
 ## A site for the web of Markdown
