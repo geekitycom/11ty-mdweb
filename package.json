@@ -1,0 +1,21 @@
+{
+  "name": "11ty-mdweb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An Eleventy starter for a Markdown-first, IndieWeb-ready static site that builds a Geekity CMS content directory.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "~3.1.8",
+    "@11ty/eleventy-fetch": "^6.0.1",
+    "js-yaml": "^4.3.2",
+    "markdown-it": "^14.3.3"
+  }
+}
