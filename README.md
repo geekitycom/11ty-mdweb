@@ -402,6 +402,11 @@ After a deploy is live, run `npm run ping-feeds` and
 `npm run send-webmentions`. On Netlify, `netlify.toml` runs both for each
 production deploy.
 
+On Netlify, connect the repository and deploy. `netlify.toml` sets the build
+command and the `_site` publish directory, and `.node-version` pins Node 26.
+Set `WEBMENTION_IO_TOKEN` in the site's environment variables to show
+webmentions.
+
 Set `url` in `site.json` to the site's address. Absolute URLs in feeds,
 JSON-LD and the sitemap use it.
 
