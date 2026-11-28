@@ -123,7 +123,7 @@ Most of this works with no setup. Settings go in `content/_data/site.json`.
 | h-entry | Each post has `p-name` only when it has a title, `e-content`, `p-summary` (from `description`), `dt-published`, `dt-updated`, `u-url`, `u-uid`, `p-category`, `p-author h-card` and `u-syndication`. |
 | Post kinds | Replies, likes, reposts, bookmarks and RSVPs link their target as an `h-cite` with the right `u-*-of` class. |
 | h-feed | Every listing is an `h-feed` of `h-entry` items. |
-| Webmention and pingback | When `indieweb.webmention` and `indieweb.pingback` are set, every page has a `rel="webmention"` and a `rel="pingback"` link. Each post also gets a form that sends a webmention by hand. [webmention.io](https://webmention.io) gives you both URLs. |
+| Webmention and pingback | When `indieweb.webmention` and `indieweb.pingback` are set, every page has a `rel="webmention"` and a `rel="pingback"` link. Each post also gets a form that sends a webmention by hand. See [Receiving webmentions](#receiving-webmentions). |
 | Showing webmentions | Set `WEBMENTION_IO_TOKEN` when you build. The build fetches your mentions from webmention.io and caches them for an hour in `.cache/`. Replies, likes, reposts and mentions show under each post as `h-cite`s. Without the token, the build does not fetch. |
 | Stored comments | Comments and webmentions stored in `content/_data/comments/{slug}.json` show the same way. The two sources are merged, and a source URL appears once. |
 | IndieAuth | When set, the home page has `rel="indieauth-metadata"`, `rel="authorization_endpoint"` and `rel="token_endpoint"`. Use a hosted IndieAuth server. |
@@ -230,6 +230,60 @@ fingerprints in Netlify's build cache. On another host, run
 `npm run ping-feeds` after deploying, and keep `.cache/rsscloud.json` between
 runs.
 
+### Receiving webmentions
+
+A static site has no server to accept a webmention, so a hosted receiver
+takes them for you and the build shows what it received. These steps use
+[webmention.io](https://webmention.io).
+
+1. **Deploy the site at its final address**, with `url` in `site.json` set to
+   it.
+2. **Add a `rel="me"` link webmention.io can sign you in with.** It signs you
+   in by your site's address and checks a `rel="me"` link on your home page:
+   an email address, or an account such as GitHub whose profile links back to
+   your site. Put it in `person.links` in `site.json`, which the starter
+   prints as `rel="me"`:
+
+   ```json
+   "links": [{ "label": "GitHub", "url": "https://github.com/your-name" }]
+   ```
+
+3. **Sign in at webmention.io with your site's address.** It shows the two
+   endpoints for your domain.
+4. **Put the endpoints in `site.json`**, and deploy. Every page then names
+   them, and webmention.io starts collecting mentions:
+
+   ```json
+   "indieweb": {
+     "webmention": "https://webmention.io/your-domain/webmention",
+     "pingback": "https://webmention.io/your-domain/xmlrpc"
+   }
+   ```
+
+5. **Copy the API key** from webmention.io's settings into an environment
+   variable named `WEBMENTION_IO_TOKEN` where the site builds (on Netlify,
+   Site configuration, Environment variables), and deploy again. Each build
+   now fetches every mention of the domain and shows the replies, likes,
+   reposts and mentions under the post they name, in the HTML and in the
+   Markdown version.
+
+Without step 5, webmention.io collects mentions but the site never shows
+them.
+
+A mention shows up at the next build. To rebuild when one arrives, create a
+build hook in Netlify (Site configuration, Build & deploy, Build hooks) and
+have something post to it, such as a web hook setting on your receiver or a
+scheduled job. A scheduled build is also how a site picks up posts dated in
+the future.
+
+Replies and likes on Mastodon or Bluesky can come in too. [Bridgy](https://brid.gy)
+sends them to your site as webmentions once you add `rel="me"` links to those
+accounts in `person.links`.
+
+The build asks webmention.io for up to 1,000 mentions in one request. A site
+with more than that shows only the first 1,000 the request returns, until the
+fetch is changed to read further pages.
+
 ### Sending webmentions
 
 When a post links to another site, that site can be told with a webmention.
@@ -271,8 +325,9 @@ run it after deploying and keep `.cache/webmentions-sent.json` between runs.
 A static site has no server to receive a request. Use these services for the
 features that need one:
 
-- Receiving webmentions and pingbacks: use [webmention.io](https://webmention.io).
-  It stores them, and the build shows them.
+- Receiving webmentions and pingbacks: use a hosted receiver such as
+  webmention.io. It stores them, and the build shows them. See
+  [Receiving webmentions](#receiving-webmentions).
 - Micropub publishing: use a hosted Micropub server that commits to your
   repository, or run Geekity CMS on the same `content/`.
 - Comments: none. Take replies as webmentions.
