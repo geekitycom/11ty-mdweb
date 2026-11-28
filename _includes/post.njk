@@ -21,4 +21,5 @@ layout: base.njk
   {%- if entry.next %}<a href="{{ entry.next.url }}" rel="next">Next: {{ entry.next.label }}</a>{% endif %}
 </nav>
 {%- endif %}
+{% include "partials/backlinks.njk" %}
 {% include "partials/conversation.njk" %}

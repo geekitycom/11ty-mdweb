@@ -186,7 +186,8 @@ hr {
 .cite,
 .entry-meta,
 .said,
-.archive-month time {
+.archive-month time,
+.backlinks time {
   color: var(--muted);
 }
 

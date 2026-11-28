@@ -178,3 +178,16 @@ test('the host config serves /feed/ as RSS and .md as Markdown', () => {
   assert.match(htaccess, /DirectoryIndex index\.html index\.xml/);
   assert.match(htaccess, /AddType text\/markdown \.md/);
 });
+
+test('wiki links render as links and point at .md in Markdown', () => {
+  assert.match(read(join(SITE, '2026/09/a-short-note/index.html')), /<a class="wiki-link" href="\/wiki\/markdown-versions\/">Markdown versions<\/a>/);
+  assert.match(markdownAt('/2026/09/a-short-note/index.md').body, /\[Markdown versions\]\(\/wiki\/markdown-versions\/index\.md\)/);
+  assert.match(markdownAt('/wiki/markdown-versions/index.md').body, /\[About\]\(\/wiki\/about\/\)/);
+  assert.match(markdownAt('/wiki/index.md').body, /^## M\n\n- \[Markdown versions\]\(\/wiki\/markdown-versions\/index\.md\)/m);
+});
+
+test('a page lists the posts and pages that link to it', () => {
+  const { body } = markdownAt('/archive/index.md');
+  assert.match(body, /## Linked from\n\n- \[2026-09-01 Hello, Markdown web\]\(\/2026\/09\/hello-markdown-web\/index\.md\)\n- \[About\]\(\/about\/index\.md\)/);
+  assert.match(read(join(SITE, 'archive/index.html')), /<h2 id="backlinks-heading">Linked from<\/h2>/);
+});

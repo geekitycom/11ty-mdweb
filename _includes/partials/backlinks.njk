@@ -1,0 +1,10 @@
+{%- if entry.backlinks.length and entry.url != "/" %}
+<section class="backlinks" aria-labelledby="backlinks-heading">
+  <h2 id="backlinks-heading">Linked from</h2>
+  <ul>
+    {%- for link in entry.backlinks %}
+    <li>{% if link.date %}<time datetime="{{ link.date }}">{{ link.date }}</time> {% endif %}<a href="{{ link.url }}">{{ link.label }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
