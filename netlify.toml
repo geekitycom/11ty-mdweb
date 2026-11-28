@@ -4,3 +4,6 @@
 
 [[plugins]]
   package = "/plugins/netlify-plugin-rsscloud"
+
+[[plugins]]
+  package = "/plugins/netlify-plugin-send-webmentions"
