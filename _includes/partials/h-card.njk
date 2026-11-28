@@ -1,0 +1,19 @@
+{%- set person = settings.person -%}
+<div class="h-card author-card">
+  {%- if person.photo %}
+  <img class="u-photo" src="{{ person.photo }}" alt="" width="48" height="48">
+  {%- endif %}
+  <p>
+    <a class="u-url u-uid p-name" href="{{ person.url }}">{{ person.name }}</a>
+    {%- if person.note %}
+    <span class="p-note">{{ person.note }}</span>
+    {%- endif %}
+  </p>
+  {%- if person.links.length %}
+  <ul class="rel-me">
+    {%- for link in person.links %}
+    <li><a class="u-url" href="{{ link.url }}" rel="me">{{ link.label }}</a></li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</div>

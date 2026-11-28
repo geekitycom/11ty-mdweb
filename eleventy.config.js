@@ -1,6 +1,12 @@
 /**
  * An Eleventy 3 config that builds a Geekity content directory.
  *
+ * 11ty-mdweb: this is the CMS's `packages/cms/docs/eleventy.config.example.js`
+ * with the starter's changes, each marked `11ty-mdweb:`. The layouts live in
+ * `_includes/` beside `content/`, not in it, and everything the starter adds
+ * (the Markdown versions, the feeds, llms.txt, the sitemap, the host config)
+ * is `lib/plugin.js`, registered at the end.
+ *
  * Copy this to `eleventy.config.js` in the root of your site and run
  * `npx @11ty/eleventy`. The same `content/` directory that the CMS serves
  * becomes a static site at the same URLs, which is the promise this file
@@ -73,7 +79,9 @@
  * URLs still match, and builds them again with the default theme's layouts.
  */
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+
+import mdweb from './lib/plugin.js';
 
 /** The content subdirectory that holds dated posts; everything else is a page. */
 const POSTS_DIRECTORY = 'posts';
@@ -895,7 +903,8 @@ export default function (eleventyConfig) {
   // Who the site is, read once per build like the zone (TASK-192).
   eleventyConfig.addGlobalData('soloAuthor', () => soloAuthorOf(site));
 
-  eleventyConfig.addFilter('date', (value, format = 'readable', zone, tag) => {
+  // 11ty-mdweb: named, so the starter's Markdown and feeds write the same dates.
+  const formatDate = (value, format = 'readable', zone, tag) => {
     const at = value === 'now' ? new Date() : value instanceof Date ? value : new Date(value);
     if (Number.isNaN(at.getTime())) return '';
     if (format === 'iso') return at.toISOString();
@@ -907,7 +916,8 @@ export default function (eleventyConfig) {
       ...(DATE_FORMATS[format] ?? DATE_FORMATS.long),
       timeZone: zone,
     }).format(at);
-  });
+  };
+  eleventyConfig.addFilter('date', formatDate);
 
   // The CMS's `plural` filter: the form for the count's plural category in
   // the site's locale, or in the one the template names, `other` when the
@@ -1018,7 +1028,10 @@ export default function (eleventyConfig) {
     if (visibility === undefined || visibility === null || visibility === 'public') return;
     if (visibility !== 'unlisted') return false;
 
-    data.eleventyExcludeFromCollections = true;
+    // 11ty-mdweb: out of every tag collection but still in `collections.all`,
+    // so its Markdown version is built. Every list the starter writes filters
+    // unlisted documents out itself.
+    data.eleventyExcludeFromCollections = ['post', ...(Array.isArray(data.tags) ? data.tags : [data.tags])].filter(Boolean);
     data.noindex = true;
   });
 
@@ -1083,7 +1096,22 @@ export default function (eleventyConfig) {
       return;
     }
 
-    if (postsPage !== '' && data.geekitySlug === postsPage) data.isPostsPage = true;
+    if (postsPage !== '' && data.geekitySlug === postsPage) {
+      data.isPostsPage = true;
+      // 11ty-mdweb: the listing at this URL, page 2 and on included, is written
+      // by the starter's listing template, with this page's words above it.
+      data.listingUrl = data.permalink;
+      data.permalink = false;
+    }
+  });
+
+  // 11ty-mdweb: a document's layout is the one its directory data or front
+  // matter names when the starter has it, else `post` or `page` by where it
+  // lives, so a content directory with no `posts.json` builds too.
+  eleventyConfig.addPreprocessor('mdweb-layout', 'md', (data) => {
+    const named = typeof data.layout === 'string' ? data.layout.replace(/\.njk$/, '') : '';
+    if (named !== '' && existsSync(`_includes/${named}.njk`)) return;
+    data.layout = isPost(data.page?.inputPath ?? '') ? 'post' : 'page';
   });
 
   // The post's name in the fediverse, which is what a reply, a like or a boost
@@ -1220,7 +1248,7 @@ export default function (eleventyConfig) {
 
   // Documents are Markdown; Nunjucks and HTML are here for the layouts and for
   // any index pages you write by hand.
-  eleventyConfig.setTemplateFormats(['md', 'njk', 'html']);
+  eleventyConfig.setTemplateFormats(['md', 'njk', 'html', '11ty.js']);
 
   // Uploads are files, not templates: copy them through unchanged. The ignore
   // matters as much as the copy — the CMS only ever indexes `posts/`,
@@ -1255,11 +1283,26 @@ export default function (eleventyConfig) {
   // ignored, and the CMS keeps deleted documents in `content/_trash/`.
   eleventyConfig.ignores.add('content/_trash/**');
 
+  // 11ty-mdweb: the theme is `_includes/` outside `content/`, so templates a
+  // CMS content directory carries for its own build are not this site's.
+  eleventyConfig.ignores.add('content/_includes/**');
+  eleventyConfig.ignores.add('content/**/*.njk');
+  eleventyConfig.ignores.add('content/**/*.html');
+
+  eleventyConfig.addPlugin(mdweb, {
+    site,
+    soloAuthor: soloAuthorOf(site),
+    slugify,
+    formatDate,
+    conversation: conversationIn,
+    sanitize: sanitizeComment,
+  });
+
   return {
     dir: {
       input: 'content',
       output: '_site',
-      includes: '_includes',
+      includes: '../_includes',
       data: '_data',
     },
     // Markdown is rendered as Markdown, not as a template. The CMS renders it

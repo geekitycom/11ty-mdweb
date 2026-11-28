@@ -1,0 +1,24 @@
+---
+layout: base.njk
+---
+{%- set entry = collections.mdweb.byInputPath[page.inputPath] -%}
+<article class="h-entry">
+  {%- if entry.named %}
+  <h1 class="p-name">{{ entry.title }}</h1>
+  {%- endif %}
+  {% include "partials/cites.njk" %}
+  {%- if entry.description %}
+  <data class="p-summary" value="{{ entry.description }}"></data>
+  {%- endif %}
+  <div class="e-content">
+{{ content | safe }}
+  </div>
+  {% include "partials/entry-meta.njk" %}
+</article>
+{%- if entry.previous or entry.next %}
+<nav class="pager" aria-label="More posts">
+  {%- if entry.previous %}<a href="{{ entry.previous.url }}" rel="prev">Previous: {{ entry.previous.label }}</a>{% endif %}
+  {%- if entry.next %}<a href="{{ entry.next.url }}" rel="next">Next: {{ entry.next.label }}</a>{% endif %}
+</nav>
+{%- endif %}
+{% include "partials/conversation.njk" %}

@@ -1,0 +1,35 @@
+---
+layout: base.njk
+---
+<section class="h-feed">
+  <h1 class="p-name">{{ listing.title }}{% if listing.pageNumber > 1 %}, page {{ listing.pageNumber }}{% endif %}</h1>
+  {%- if listing.description %}
+  <p class="p-summary tagline">{{ listing.description }}</p>
+  {%- endif %}
+  {%- if listing.document and listing.pageNumber == 1 %}
+  <div class="intro">{{ listing.document.html | safe }}</div>
+  {%- endif %}
+  <a class="u-url" href="{{ listing.absoluteUrl }}" hidden></a>
+  <ol class="entries">
+    {%- for entry in listing.entries %}
+    <li class="h-entry">
+      {%- if entry.named %}
+      <h2 class="p-name"><a href="{{ entry.url }}">{{ entry.title }}</a></h2>
+      {%- endif %}
+      {% include "partials/cites.njk" %}
+      {%- if entry.named and entry.summary %}
+      <p class="p-summary">{{ entry.summary }}</p>
+      {%- elif not entry.named %}
+      <div class="e-content">{{ entry.html | safe }}</div>
+      {%- endif %}
+      {% include "partials/entry-meta.njk" %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- if listing.previous or listing.next %}
+<nav class="pager" aria-label="More posts">
+  {%- if listing.previous %}<a href="{{ listing.previous.url }}" rel="prev">{{ listing.previous.label }}</a>{% endif %}
+  {%- if listing.next %}<a href="{{ listing.next.url }}" rel="next">{{ listing.next.label }}</a>{% endif %}
+</nav>
+{%- endif %}

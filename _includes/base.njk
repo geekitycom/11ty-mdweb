@@ -1,0 +1,109 @@
+{%- set doc = collections.mdweb.byInputPath[page.inputPath] -%}
+{%- set subject = listing or doc or collections.mdweb.status -%}
+{%- set head = subject.head -%}
+{%- set indieweb = settings.indieweb -%}
+<!doctype html>
+<html lang="{{ (doc.lang if doc) or settings.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ head.title }}</title>
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/theme.js" defer></script>
+  {%- if head.description %}
+  <meta name="description" content="{{ head.description }}">
+  {%- endif %}
+  {%- if head.noindex %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  {%- if head.canonical %}
+  <link rel="canonical" href="{{ head.canonical }}">
+  {%- endif %}
+  {%- if subject.markdownUrl %}
+  <link rel="alternate" type="text/markdown" href="{{ subject.markdownUrl }}">
+  {%- endif %}
+  {%- for feed in head.feeds %}
+  <link rel="alternate" type="{{ feed.type }}" title="{{ feed.label }}" href="{{ feed.url }}">
+  {%- endfor %}
+  {%- if head.isHome and settings.llmsTxt %}
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  {%- endif %}
+  {%- for link in settings.person.links %}
+  <link rel="me" href="{{ link.url }}">
+  {%- endfor %}
+  {%- if indieweb.webmention %}
+  <link rel="webmention" href="{{ indieweb.webmention }}">
+  {%- endif %}
+  {%- if indieweb.pingback %}
+  <link rel="pingback" href="{{ indieweb.pingback }}">
+  {%- endif %}
+  {%- if head.isHome %}
+  {%- if indieweb.indieauthMetadata %}
+  <link rel="indieauth-metadata" href="{{ indieweb.indieauthMetadata }}">
+  {%- endif %}
+  {%- if indieweb.authorizationEndpoint %}
+  <link rel="authorization_endpoint" href="{{ indieweb.authorizationEndpoint }}">
+  {%- endif %}
+  {%- if indieweb.tokenEndpoint %}
+  <link rel="token_endpoint" href="{{ indieweb.tokenEndpoint }}">
+  {%- endif %}
+  {%- endif %}
+  {%- if head.canonical %}
+  <meta property="og:type" content="{{ head.ogType }}">
+  <meta property="og:title" content="{{ head.ogTitle }}">
+  <meta property="og:url" content="{{ head.canonical }}">
+  <meta property="og:site_name" content="{{ settings.title }}">
+  <meta property="og:locale" content="{{ settings.language | replace('-', '_') }}">
+  {%- if head.description %}
+  <meta property="og:description" content="{{ head.description }}">
+  {%- endif %}
+  {%- if head.image %}
+  <meta property="og:image" content="{{ head.image }}">
+  {%- endif %}
+  {%- if head.published %}
+  <meta property="article:published_time" content="{{ head.published }}">
+  <meta property="article:modified_time" content="{{ head.modified }}">
+  {%- endif %}
+  {%- for tag in head.tags %}
+  <meta property="article:tag" content="{{ tag }}">
+  {%- endfor %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if head.largeImage else 'summary' }}">
+  <meta name="twitter:title" content="{{ head.ogTitle }}">
+  {%- endif %}
+  {%- if head.jsonLd %}
+  <script type="application/ld+json">{{ head.jsonLd | jsonLd | safe }}</script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="site-title" href="/" rel="home">{{ settings.title }}</a>
+    <nav aria-label="Main">
+      <ul>
+        {%- for item in collections.menus.primary %}
+        <li><a href="{{ item.url }}"{% if item.rel %} rel="{{ item.rel }}"{% endif %}{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+  </header>
+  <main id="main" tabindex="-1">
+{{ content | safe }}
+  </main>
+  <footer class="site-footer">
+    {% include "partials/h-card.njk" %}
+    <nav aria-label="Footer">
+      <ul>
+        {%- for item in collections.menus.footer %}
+        <li><a href="{{ item.url }}"{% if item.rel %} rel="{{ item.rel }}"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+        {%- if subject.markdownUrl %}
+        <li><a href="{{ subject.markdownUrl }}" type="text/markdown">This page as Markdown</a></li>
+        {%- endif %}
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

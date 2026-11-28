@@ -1,0 +1,7 @@
+{%- for cite in entry.cites %}
+<p class="cite">{{ cite.verb }} <a class="{{ cite.mf2 }} h-cite" href="{{ cite.url }}">{{ cite.name }}</a>
+{%- if cite.property == "in-reply-to" and entry.rsvp %} <data class="p-rsvp" value="{{ entry.rsvp }}"></data>{% endif %}</p>
+{%- endfor %}
+{%- for photo in entry.photos %}
+<figure><img class="u-photo" src="{{ photo.url }}" alt="{{ photo.alt }}"></figure>
+{%- endfor %}

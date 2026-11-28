@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+{%- set entry = collections.mdweb.byInputPath[page.inputPath] -%}
+<article class="h-entry">
+  {%- if entry.named %}
+  <h1 class="p-name">{{ entry.title }}</h1>
+  {%- endif %}
+  {%- if entry.description %}
+  <data class="p-summary" value="{{ entry.description }}"></data>
+  {%- endif %}
+  <div class="e-content">
+{{ content | safe }}
+  </div>
+  <a class="u-url u-uid" href="{{ entry.absoluteUrl }}" hidden></a>
+  <a class="p-author h-card" href="{{ settings.person.url }}" hidden>{{ settings.person.name }}</a>
+</article>
+{%- for group in entry.archiveMonths %}
+<section class="archive-month">
+  <h2>{{ group.month }}</h2>
+  <ul>
+    {%- for post in group.posts %}
+    <li><time datetime="{{ post.date }}">{{ post.date }}</time> <a href="{{ post.url }}">{{ post.label }}</a>{% if post.description %}: {{ post.description }}{% endif %}</li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+{% include "partials/conversation.njk" %}
