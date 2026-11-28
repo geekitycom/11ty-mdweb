@@ -252,13 +252,102 @@ features that need one:
 
 ## Design
 
-The theme uses black and white only, system fonts, and a 38rem measure. One
-stylesheet, `assets/style.css`, sets `color-scheme: light dark` and follows
-the reader's system setting. The **Dark mode** button in the header overrides
-that setting and saves the choice in `localStorage`. A script in the head
+The theme uses [Tailwind CSS](https://tailwindcss.com) 4, system fonts and a
+38rem measure. Templates in `_includes/` style themselves with utility
+classes. Colors come from a color theme, and every color theme has a light
+mode and a dark mode.
+
+### How the CSS is built
+
+`assets/style.css` is the Tailwind source. It holds the theme tokens, the
+dark mode rule, the colors of Markdown bodies and the defaults of elements
+that Markdown writes, such as links and headings. `lib/style.js` puts the
+selected color theme in front of it and compiles the result with
+`@tailwindcss/postcss` while Eleventy builds, as the page `/assets/style.css`.
+Tailwind reads the class names in `_includes/` only, so the stylesheet holds
+only the classes that the templates use. `npm run build` and `npm start` need
+no second process. `npm start` rebuilds the stylesheet when a template or a
+CSS file changes.
+
+Post and page bodies use the `prose` class from `@tailwindcss/typography`.
+`style.css` maps its colors to the tokens.
+
+### Tokens
+
+A color theme sets seven custom properties. Tailwind turns each into a color
+utility, so `--fg` becomes `text-fg`, `bg-fg` and `border-fg`.
+
+| Token | Used for |
+| --- | --- |
+| `--bg` | The page background. |
+| `--surface` | Code blocks. |
+| `--fg` | Body text and headings. |
+| `--muted` | Secondary text: dates, bylines, the tagline. |
+| `--accent` | Links. |
+| `--border` | Rules between sections and entries, and form fields. |
+| `--focus` | The focus outline. |
+
+`style.css` removes Tailwind's own palette, so a class such as `text-gray-500`
+produces nothing. Templates and `style.css` use tokens only. A theme can also
+set `--image-filter`, which applies to every image. `mono` sets it to
+`grayscale(1)`.
+
+### Color themes
+
+| Theme | Light | Dark |
+| --- | --- | --- |
+| `mono` | Black on white. | White on black. |
+| `paper` | Dark brown on cream, rust links. | Cream on dark brown, tan links. |
+| `slate` | Navy on blue-white, blue links. | Blue-gray on navy, light blue links. |
+| `terminal` | Dark green on off-white. | Green on near-black. |
+
+`mono` is the default. To pick another theme, set `colorTheme` in
+`content/_data/site.json`:
+
+```json
+{ "colorTheme": "slate" }
+```
+
+The key is `colorTheme`, not `theme`, because Geekity CMS uses `theme` for its
+own theme. A name with no file in `assets/themes/` builds with `mono` and
+prints a warning. Only the selected theme is in the built stylesheet.
+
+### Light and dark mode
+
+The page follows the reader's system setting. The **Dark mode** button in the
+header overrides that setting with `data-mode="light"` or `data-mode="dark"`
+on `<html>` and saves the choice in `localStorage`. A script in the head
 applies the saved choice before the first paint. Without JavaScript, the page
-follows the system setting and hides the button. The page has a skip link and
-a visible focus outline.
+follows the system setting and hides the button. Tailwind's `dark:` variant
+follows the same rule.
+
+### Making a color theme
+
+1. Copy `assets/themes/mono.css` to `assets/themes/<name>.css`.
+2. Change the values. Each value is a hex color or `var(--token)`. Light
+   values go in `:root`. Dark values go in its `@variant dark` block, which
+   needs to list only the tokens that change.
+3. Set `"colorTheme": "<name>"` in `site.json`.
+4. Run `npm test`.
+
+### Contrast test
+
+`npm test` reads every file in `assets/themes/` and checks WCAG 2.2 AA
+contrast in both modes:
+
+| Pair | Minimum |
+| --- | --- |
+| `--fg`, `--muted` and `--accent` on `--bg` and on `--surface` | 4.5:1 |
+| `--border` and `--focus` on `--bg` | 3:1 |
+| The mode button's text on its background, pressed and not pressed | 4.5:1 |
+
+The test reads the button's colors from its classes in `base.njk`. A second
+test fails when a template, `style.css` or `mode.js` uses a Tailwind palette
+class or a color literal, such as `#333`, `rgb()` or `white`. The failure
+names the file, the line and the pair or class.
+
+Links are underlined, so color does not carry them alone. The page has a skip
+link and a visible focus outline.
 
 ## Deploying
 
@@ -351,5 +440,10 @@ static site cannot do the same thing, and where this starter adds to it:
 | `lib/post-kinds.js` | The table of post kinds. |
 | `lib/jsonld.js` | The JSON-LD. |
 | `lib/webmentions.js` | Fetches mentions from webmention.io. |
+| `lib/style.js` | Picks the color theme and compiles the stylesheet with Tailwind. |
+| `assets/style.css` | The Tailwind source: tokens, dark mode and element defaults. |
+| `assets/themes/` | The color themes, one file each. |
+| `assets/mode.js` | The light and dark mode button. |
 | `_includes/` | The HTML theme. |
 | `test/site.test.js` | Checks the built site. |
+| `test/theme.test.js` | Checks the themes' contrast and that templates use only tokens. |
