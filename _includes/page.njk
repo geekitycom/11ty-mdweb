@@ -12,8 +12,8 @@ layout: base.njk
   <div class="e-content prose">
 {{ content | safe }}
   </div>
-  <a class="u-url u-uid" href="{{ entry.absoluteUrl }}" hidden></a>
-  <a class="p-author h-card" href="{{ settings.person.url }}" hidden>{{ settings.person.name }}</a>
+  <a class="u-url u-uid" href="{{ entry.url }}" hidden></a>
+  <a class="p-author h-card" href="{{ settings.person.path }}" hidden>{{ settings.person.name }}</a>
   {% include "partials/conversation.njk" %}
 </article>
 {% include "partials/backlinks.njk" %}

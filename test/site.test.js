@@ -143,7 +143,7 @@ test('posts carry h-entry markup with the author as an h-card', () => {
 test('the home page is an h-feed with a representative h-card', () => {
   const html = read(join(SITE, 'index.html'));
   assert.match(html, /class="h-feed"/);
-  assert.match(html, /class="h-card[^"]*"[\s\S]*class="u-url u-uid p-name" href="https:\/\/example\.com\/"/);
+  assert.match(html, /class="h-card[^"]*"[\s\S]*class="u-url u-uid p-name" href="\/"/);
   assert.match(html, /<link rel="describedby" type="text\/markdown" href="\/llms\.txt">/);
 });
 
@@ -196,4 +196,11 @@ test('a page lists the posts and pages that link to it', () => {
   const { body } = markdownAt('/archive/index.md');
   assert.match(body, /## Linked from\n\n- \[2026-09-01 Hello, Markdown web\]\(\/2026\/09\/hello-markdown-web\/index\.md\)\n- \[About\]\(\/about\/index\.md\)/);
   assert.match(read(join(SITE, 'archive/index.html')), /<h2 id="backlinks-heading">Linked from<\/h2>/);
+});
+
+test('links people click are site-relative, so they work on any host', () => {
+  for (const path of htmlFiles) {
+    const absolute = [...read(path).matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map(([, href]) => href).filter((href) => href.startsWith(BASE));
+    assert.deepEqual(absolute, [], `${urlOf(path)} links to ${absolute[0]}`);
+  }
 });

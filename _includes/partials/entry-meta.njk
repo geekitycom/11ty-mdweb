@@ -1,15 +1,15 @@
 <footer class="mt-6 text-[0.9rem] text-muted">
   <p class="my-1">
     {%- if entry.date %}
-    <a class="u-url u-uid" href="{{ entry.absoluteUrl }}"><time class="dt-published" datetime="{{ entry.date | date('iso') }}">{{ entry.date | date }}</time></a>
+    <a class="u-url u-uid" href="{{ entry.url }}"><time class="dt-published" datetime="{{ entry.date | date('iso') }}">{{ entry.date | date }}</time></a>
     {%- else %}
-    <a class="u-url u-uid" href="{{ entry.absoluteUrl }}">Permalink</a>
+    <a class="u-url u-uid" href="{{ entry.url }}">Permalink</a>
     {%- endif %}
     {%- if entry.updated %}
     · updated <time class="dt-updated" datetime="{{ entry.updated | date('iso') }}">{{ entry.updated | date }}</time>
     {%- endif %}
     {%- if entry.type == "post" %}
-    · by <a class="p-author h-card" href="{{ entry.author.url or settings.person.url }}">{{ entry.author.name }}</a>
+    · by <a class="p-author h-card" href="{{ entry.author.url if (entry.author.url and not entry.author.isPerson) else settings.person.path }}">{{ entry.author.name }}</a>
     {%- endif %}
     {%- if entry.kind %}
     · <span class="kind">{{ entry.kind.label }}</span>

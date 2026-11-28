@@ -9,7 +9,7 @@ layout: base.njk
   {%- if listing.document and listing.pageNumber == 1 %}
   <div class="prose">{{ listing.document.html | safe }}</div>
   {%- endif %}
-  <a class="u-url" href="{{ listing.absoluteUrl }}" hidden></a>
+  <a class="u-url" href="{{ listing.url }}" hidden></a>
   <ol>
     {%- for entry in listing.entries %}
     <li class="h-entry border-b border-border py-6">
