@@ -1,0 +1,23 @@
+/*
+ * terminal: green on near-black in dark mode, dark green on off-white in
+ * light mode.
+ */
+:root {
+  --bg: #f3f7f0;
+  --surface: #e3ecde;
+  --fg: #0d2b14;
+  --muted: #3c5d43;
+  --accent: #0a6626;
+  --border: #5b7f61;
+  --focus: #0a6626;
+
+  @variant dark {
+    --bg: #0a0f0a;
+    --surface: #131d13;
+    --fg: #7ee787;
+    --muted: #5fae66;
+    --accent: #b5f5b9;
+    --border: #3f7a45;
+    --focus: #b5f5b9;
+  }
+}

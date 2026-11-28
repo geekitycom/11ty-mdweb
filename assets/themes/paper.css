@@ -1,0 +1,22 @@
+/*
+ * paper: warm sepia, like a printed page, with rust-brown links.
+ */
+:root {
+  --bg: #f7f0e1;
+  --surface: #ede3cd;
+  --fg: #2b2118;
+  --muted: #65523e;
+  --accent: #8b3a10;
+  --border: #8f7a5f;
+  --focus: #8b3a10;
+
+  @variant dark {
+    --bg: #1e1913;
+    --surface: #2a231b;
+    --fg: #ece2cf;
+    --muted: #b7a58b;
+    --accent: #e5a273;
+    --border: #8a7659;
+    --focus: #e5a273;
+  }
+}

@@ -1,0 +1,22 @@
+/*
+ * slate: cool blue-gray, with blue links.
+ */
+:root {
+  --bg: #f8fafc;
+  --surface: #eaeff5;
+  --fg: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --border: #7083a0;
+  --focus: #1d4ed8;
+
+  @variant dark {
+    --bg: #0f172a;
+    --surface: #1c2639;
+    --fg: #e2e8f0;
+    --muted: #9aa8bc;
+    --accent: #93c5fd;
+    --border: #66778f;
+    --focus: #93c5fd;
+  }
+}
