@@ -12,7 +12,7 @@
     "start": "eleventy --serve",
     "ping-feeds": "node scripts/ping-feeds.js",
     "send-webmentions": "node scripts/send-webmentions.js",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.js\"",
     "pretest": "eleventy --quiet"
   },
   "dependencies": {
