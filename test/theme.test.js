@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { posix, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 import { colorThemeOf } from '../lib/style.js';
 import { contrast, parseTheme, TOKENS } from './theme-colors.js';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+// Forward slashes on every platform, so the theme-directory prefix check holds on Windows too.
+const { join, relative } = posix;
+const ROOT = fileURLToPath(new URL('..', import.meta.url)).replaceAll(sep, '/');
 const THEMES = join(ROOT, 'assets/themes');
 const themeFiles = readdirSync(THEMES).filter((name) => name.endsWith('.css'));
 

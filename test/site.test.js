@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { posix, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 import { XMLValidator } from 'fast-xml-parser';
@@ -9,7 +10,9 @@ import { markdownAlternate } from './mdbrowse/alternate.js';
 import { parseRss } from './mdbrowse/feed.js';
 import { frontMatterFeeds, splitFrontMatter } from './mdbrowse/front-matter.js';
 
-const SITE = new URL('../_site/', import.meta.url).pathname;
+// Forward slashes on every platform, so paths compare and slice like URLs (Windows fs accepts them).
+const { join } = posix;
+const SITE = fileURLToPath(new URL('../_site/', import.meta.url)).replaceAll(sep, '/');
 const BASE = JSON.parse(readFileSync(new URL('../content/_data/site.json', import.meta.url))).url;
 
 function filesIn(directory) {
