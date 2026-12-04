@@ -22,7 +22,7 @@ layout: base.njk
   <h2>{{ group.month }}</h2>
   <ul class="list-disc pl-5">
     {%- for post in group.posts %}
-    <li><time class="text-muted" datetime="{{ post.date }}">{{ post.date }}</time> <a href="{{ post.url }}">{{ post.label }}</a>{% if post.description %}: {{ post.description }}{% endif %}</li>
+    <li><time class="text-muted" datetime="{{ post.date }}">{{ post.date | date("readable", "UTC") }}</time> <a href="{{ post.url }}">{{ post.label }}</a>{% if post.description %}: {{ post.description }}{% endif %}</li>
     {%- endfor %}
   </ul>
 </section>

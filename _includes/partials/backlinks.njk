@@ -3,7 +3,7 @@
   <h2 id="backlinks-heading">Linked from</h2>
   <ul class="list-disc pl-5">
     {%- for link in entry.backlinks %}
-    <li>{% if link.date %}<time class="text-muted" datetime="{{ link.date }}">{{ link.date }}</time> {% endif %}<a href="{{ link.url }}">{{ link.label }}</a></li>
+    <li>{% if link.date %}<time class="text-muted" datetime="{{ link.date }}">{{ link.date | date("readable", "UTC") }}</time> {% endif %}<a href="{{ link.url }}">{{ link.label }}</a></li>
     {%- endfor %}
   </ul>
 </section>
