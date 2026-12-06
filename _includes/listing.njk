@@ -2,17 +2,18 @@
 layout: base.njk
 ---
 <section class="h-feed">
-  <h1 class="p-name">{{ listing.title }}{% if listing.pageNumber > 1 %}, page {{ listing.pageNumber }}{% endif %}</h1>
+  {#- The site's name is already in the header, so the home page names itself for screen readers only. #}
+  <h1 class="p-name{% if listing.kind == 'home' and listing.title == settings.title %} sr-only{% endif %}">{{ listing.title }}{% if listing.pageNumber > 1 %}, page {{ listing.pageNumber }}{% endif %}</h1>
   {%- if listing.description %}
   <p class="p-summary my-4 text-muted">{{ listing.description }}</p>
   {%- endif %}
   {%- if listing.document and listing.pageNumber == 1 %}
-  <div class="prose">{{ listing.document.html | safe }}</div>
+  <div class="prose border-b border-border pb-6">{{ listing.document.html | safe }}</div>
   {%- endif %}
   <a class="u-url" href="{{ listing.url }}" hidden></a>
   <ol>
     {%- for entry in listing.entries %}
-    <li class="h-entry border-b border-border py-6">
+    <li class="h-entry border-b border-border py-6 last:border-b-0">
       {%- if entry.named %}
       <h2 class="p-name mt-0 mb-2"><a class="text-fg no-underline" href="{{ entry.url }}">{{ entry.title }}</a></h2>
       {%- endif %}
@@ -28,8 +29,8 @@ layout: base.njk
   </ol>
 </section>
 {%- if listing.previous or listing.next %}
-<nav class="my-8 flex justify-between gap-4" aria-label="More posts">
+<nav class="my-8 grid gap-4 border-t border-border pt-6 sm:grid-cols-2" aria-label="More posts">
   {%- if listing.previous %}<a href="{{ listing.previous.url }}" rel="prev">{{ listing.previous.label }}</a>{% endif %}
-  {%- if listing.next %}<a href="{{ listing.next.url }}" rel="next" class="ml-auto text-right">{{ listing.next.label }}</a>{% endif %}
+  {%- if listing.next %}<a href="{{ listing.next.url }}" rel="next" class="sm:col-start-2 sm:text-right">{{ listing.next.label }}</a>{% endif %}
 </nav>
 {%- endif %}

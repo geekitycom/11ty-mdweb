@@ -54,6 +54,8 @@ The build follows these rules:
 - A file with no `permalink` gets the default URL above.
 - `homepage` and `postsPage` in `site.json` put a page at `/` and the post
   listing on a page of its own.
+- Without a `homepage`, `homeIntro` in `site.json` names a page whose words
+  appear above the latest posts at `/`. The page has no URL of its own.
 - `content/_trash/` is not built. Markdown is not run through a template
   engine.
 

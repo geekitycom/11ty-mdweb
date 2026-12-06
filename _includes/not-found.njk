@@ -1,5 +1,7 @@
 ---
 layout: base.njk
 ---
+{%- set archive = collections.mdweb.status.archive -%}
 <h1>Not found</h1>
-<p class="my-4">Content not found. Go <a href="/">home</a>.</p>
+<p class="my-4">Nothing is at this address.{% if archive %} The <a href="{{ archive.url }}">{{ archive.label | lower }}</a> lists every post.{% endif %}</p>
+<p class="my-4">Go <a href="/">home</a>.</p>
