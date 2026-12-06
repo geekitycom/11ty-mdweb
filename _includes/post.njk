@@ -18,8 +18,8 @@ layout: base.njk
 </article>
 {% include "partials/backlinks.njk" %}
 {%- if entry.previous or entry.next %}
-<nav class="my-8 flex justify-between gap-4" aria-label="More posts">
-  {%- if entry.previous %}<a href="{{ entry.previous.url }}" rel="prev">Previous: {{ entry.previous.label }}</a>{% endif %}
-  {%- if entry.next %}<a href="{{ entry.next.url }}" rel="next" class="ml-auto text-right">Next: {{ entry.next.label }}</a>{% endif %}
+<nav class="my-8 grid gap-4 sm:grid-cols-2" aria-label="More posts">
+  {%- if entry.previous %}<a href="{{ entry.previous.url }}" rel="prev"><span class="inline-block w-full text-[0.9rem] text-muted">Previous</span> {{ entry.previous.label }}</a>{% endif %}
+  {%- if entry.next %}<a href="{{ entry.next.url }}" rel="next" class="sm:col-start-2 sm:text-right"><span class="inline-block w-full text-[0.9rem] text-muted">Next</span> {{ entry.next.label }}</a>{% endif %}
 </nav>
 {%- endif %}

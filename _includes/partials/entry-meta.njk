@@ -1,5 +1,5 @@
-<footer class="mt-6 text-[0.9rem] text-muted">
-  <p class="my-1">
+<footer class="mt-6 text-[0.9rem] text-muted [&_a]:py-1">
+  <p class="my-2">
     {%- if entry.date %}
     <a class="u-url u-uid" href="{{ entry.url }}"><time class="dt-published" datetime="{{ entry.date | date('iso') }}">{{ entry.date | date }}</time></a>
     {%- else %}
@@ -16,14 +16,14 @@
     {%- endif %}
   </p>
   {%- if entry.terms.length %}
-  <p class="my-1">Filed under
+  <p class="my-2">Filed under
     {%- for term in entry.terms %}
     <a class="p-category" href="{{ term.url }}" rel="tag">{{ term.label }}</a>{{ "," if not loop.last }}
     {%- endfor %}
   </p>
   {%- endif %}
   {%- if entry.syndication.length %}
-  <p class="my-1">Also on
+  <p class="my-2">Also on
     {%- for copy in entry.syndication %}
     <a class="u-syndication" href="{{ copy.url }}">{{ copy.label }}</a>{{ "," if not loop.last }}
     {%- endfor %}

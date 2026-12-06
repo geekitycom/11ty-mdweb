@@ -25,7 +25,8 @@
  *    writes it in the site's locale, and a `plural` filter for counts.
  * 9. `content/_data/federation/` — each user's followers and the inbox log — is data.
  * 10. The Reading choice: `homepage` puts a page at `/` and `postsPage` puts
- *     the listing on a page of its own.
+ *     the listing on a page of its own. Without a `homepage`, `homeIntro`
+ *     puts a page's words above the latest posts at `/`.
  * 11. A `conversation` filter that builds a post's replies, likes, boosts and
  *     mentions out of that log — and the approved comments and webmentions
  *     from `content/_data/comments/` alongside them — sanitised and nested,
@@ -270,7 +271,8 @@ function soloAuthorOf(site) {
 function readingPages(site) {
   const homepage = typeof site?.homepage === 'string' ? site.homepage.trim() : '';
   const postsPage = typeof site?.postsPage === 'string' ? site.postsPage.trim() : '';
-  return { homepage, postsPage: homepage === '' ? '' : postsPage };
+  const homeIntro = typeof site?.homeIntro === 'string' ? site.homeIntro.trim() : '';
+  return { homepage, postsPage: homepage === '' ? '' : postsPage, homeIntro: homepage === '' ? homeIntro : '' };
 }
 
 /** One document's `categories`, which Eleventy hands over as written. */
@@ -1101,6 +1103,18 @@ export default function (eleventyConfig) {
       // 11ty-mdweb: the listing at this URL, page 2 and on included, is written
       // by the starter's listing template, with this page's words above it.
       data.listingUrl = data.permalink;
+      data.permalink = false;
+    }
+  });
+
+  // 11ty-mdweb: `homeIntro` names a page whose words sit above the latest
+  // posts at `/`. The page is not served at a URL of its own. A site with a
+  // `homepage` has no latest posts at `/`, so it ignores `homeIntro`.
+  eleventyConfig.addPreprocessor('mdweb-home-intro', 'md', (data) => {
+    const { homeIntro } = readingPages(data.site);
+    if (homeIntro === '' || isPost(data.page?.inputPath ?? '')) return;
+    if (data.geekitySlug === homeIntro) {
+      data.isHomeIntro = true;
       data.permalink = false;
     }
   });
