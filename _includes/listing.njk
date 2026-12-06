@@ -4,7 +4,10 @@ layout: base.njk
 <section class="h-feed">
   {#- The site's name is already in the header, so the home page names itself for screen readers only. #}
   <h1 class="p-name{% if listing.kind == 'home' and listing.title == settings.title %} sr-only{% endif %}">{{ listing.title }}{% if listing.pageNumber > 1 %}, page {{ listing.pageNumber }}{% endif %}</h1>
-  {%- if listing.description %}
+  {%- set introduced = listing.document and listing.url == "/" %}
+  {%- if listing.description and introduced %}
+  <data class="p-summary" value="{{ listing.description }}"></data>
+  {%- elif listing.description %}
   <p class="p-summary my-4 text-muted">{{ listing.description }}</p>
   {%- endif %}
   {%- if listing.document and listing.pageNumber == 1 %}
