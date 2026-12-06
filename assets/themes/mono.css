@@ -1,6 +1,6 @@
 /*
  * mono: black and white, the starter's original look. Grays only for
- * secondary text and code blocks, and photos shown in grayscale.
+ * secondary text and code blocks.
  *
  * To make your own theme, copy this file to `<name>.css` in this folder,
  * change the values, set "colorTheme": "<name>" in content/_data/site.json,
@@ -14,7 +14,6 @@
   --accent: #000000;
   --border: #000000;
   --focus: #000000;
-  --image-filter: grayscale(1);
 
   @variant dark {
     --bg: #000000;

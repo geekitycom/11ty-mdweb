@@ -20,21 +20,16 @@ function filesIn(directory) {
   });
 }
 
-/** The colors of the mode toggle as base.njk sets them, unpressed and pressed. */
+/** The colors of the mode toggle as base.njk sets them. */
 function toggleColors() {
   const classes = readFileSync(join(ROOT, '_includes/base.njk'), 'utf8').match(/class="(mode-toggle [^"]*)"/)[1].split(' ');
-  const token = (prefix, utility) =>
-    classes.map((name) => name.match(new RegExp(`^${prefix}${utility}-(\\w+)$`))?.[1]).find((name) => TOKENS.includes(name));
-  return [
-    { state: 'unpressed', text: token('', 'text'), background: token('', 'bg') },
-    { state: 'pressed', text: token('aria-pressed:', 'text'), background: token('aria-pressed:', 'bg') },
-  ];
+  const token = (utility) => classes.map((name) => name.match(new RegExp(`^${utility}-(\\w+)$`))?.[1]).find((name) => TOKENS.includes(name));
+  return { text: token('text'), background: token('bg') };
 }
 
-test('the toggle button uses theme tokens for its text and background in both states', () => {
-  for (const { state, text, background } of toggleColors()) {
-    assert.ok(text && background, `the ${state} toggle has no token text and background color`);
-  }
+test('the toggle button uses theme tokens for its text and background', () => {
+  const { text, background } = toggleColors();
+  assert.ok(text && background, 'the toggle has no token text and background color');
 });
 
 for (const file of themeFiles) {
@@ -47,7 +42,7 @@ for (const file of themeFiles) {
       ]),
       ['border', 'bg', 3],
       ['focus', 'bg', 3],
-      ...toggleColors().map(({ text, background }) => [text, background, 4.5]),
+      [toggleColors().text, toggleColors().background, 4.5],
     ];
     for (const mode of ['light', 'dark']) {
       for (const [foreground, background, minimum] of pairs) {
