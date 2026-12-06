@@ -56,6 +56,8 @@ The build follows these rules:
   listing on a page of its own.
 - Without a `homepage`, `homeIntro` in `site.json` names a page whose words
   appear above the latest posts at `/`. The page has no URL of its own.
+- `[[Page name]]` links to the wiki page with that name. When no such page
+  exists, the HTML shows the name as dotted text instead of a link.
 - `content/_trash/` is not built. Markdown is not run through a template
   engine.
 
@@ -377,9 +379,7 @@ utility, so `--fg` becomes `text-fg`, `bg-fg` and `border-fg`.
 | `--focus` | The focus outline. |
 
 `style.css` removes Tailwind's own palette, so a class such as `text-gray-500`
-produces nothing. Templates and `style.css` use tokens only. A theme can also
-set `--image-filter`, which applies to every image. `mono` sets it to
-`grayscale(1)`.
+produces nothing. Templates and `style.css` use tokens only.
 
 ### Color themes
 
@@ -403,11 +403,14 @@ prints a warning. Only the selected theme is in the built stylesheet.
 
 ### Light and dark mode
 
-The page follows the reader's system setting. The **Dark mode** button in the
-header overrides that setting with `data-mode="light"` or `data-mode="dark"`
-on `<html>` and saves the choice in `localStorage`. A script in the head
-applies the saved choice before the first paint. Without JavaScript, the page
-follows the system setting and hides the button. Tailwind's `dark:` variant
+The page follows the reader's system setting. The **Mode** button in the
+header names the current mode and steps through System, the opposite of the
+system setting, and then the same mode as the system setting, so each click
+but the last changes the page. Light and dark override the system setting with
+`data-mode="light"` or `data-mode="dark"` on `<html>` and save the choice in
+`localStorage`. System removes both. A script in the head applies the saved
+choice before the first paint. Without JavaScript, the page follows the system
+setting and hides the button. Tailwind's `dark:` variant
 follows the same rule.
 
 ### Making a color theme
@@ -537,7 +540,7 @@ static site cannot do the same thing, and where this starter adds to it:
 | `lib/style.js` | Picks the color theme and compiles the stylesheet with Tailwind. |
 | `assets/style.css` | The Tailwind source: tokens, dark mode and element defaults. |
 | `assets/themes/` | The color themes, one file each. |
-| `assets/mode.js` | The light and dark mode button. |
+| `assets/mode.js` | The mode button: system, light or dark. |
 | `_includes/` | The HTML theme. |
 | `test/site.test.js` | Checks the built site. |
 | `test/theme.test.js` | Checks the themes' contrast and that templates use only tokens. |

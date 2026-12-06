@@ -192,6 +192,7 @@ test('wiki links render as links and point at .md in Markdown', () => {
   assert.match(read(join(SITE, '2026/09/a-short-note/index.html')), /<a class="wiki-link" href="\/wiki\/markdown-versions\/">Markdown versions<\/a>/);
   assert.match(markdownAt('/2026/09/a-short-note/index.md').body, /\[Markdown versions\]\(\/wiki\/markdown-versions\/index\.md\)/);
   assert.match(markdownAt('/wiki/markdown-versions/index.md').body, /\[About\]\(\/wiki\/about\/\)/);
+  assert.match(read(join(SITE, 'wiki/markdown-versions/index.html')), /<span class="wiki-link wiki-link-missing" title="Not written yet">About<\/span>/);
   assert.match(markdownAt('/wiki/index.md').body, /^## M\n\n- \[Markdown versions\]\(\/wiki\/markdown-versions\/index\.md\)/m);
 });
 

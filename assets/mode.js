@@ -2,16 +2,30 @@
   const root = document.documentElement;
   const button = document.querySelector('.mode-toggle');
   if (!button) return;
-  const isDark = () =>
-    (root.dataset.mode ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-  const sync = () => button.setAttribute('aria-pressed', String(isDark()));
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const names = { system: 'System', light: 'Light', dark: 'Dark' };
+  const current = () => root.dataset.mode ?? 'system';
+  // System, then the mode the system is not in, then the one it is in, so
+  // every click but the last changes the page.
+  const after = (mode) => {
+    const same = system.matches ? 'dark' : 'light';
+    const opposite = system.matches ? 'light' : 'dark';
+    return { system: opposite, [opposite]: same, [same]: 'system' }[mode];
+  };
+  const sync = () => {
+    button.textContent = `Mode: ${names[current()]}`;
+    button.title = `Switch to ${names[after(current())].toLowerCase()} mode`;
+  };
   button.hidden = false;
   sync();
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+  system.addEventListener('change', sync);
   button.addEventListener('click', () => {
-    root.dataset.mode = isDark() ? 'light' : 'dark';
+    const mode = after(current());
+    if (mode === 'system') delete root.dataset.mode;
+    else root.dataset.mode = mode;
     try {
-      localStorage.setItem('mode', root.dataset.mode);
+      if (mode === 'system') localStorage.removeItem('mode');
+      else localStorage.setItem('mode', mode);
     } catch {}
     sync();
   });
