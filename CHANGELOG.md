@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/geekitycom/11ty-mdweb/compare/v1.0.0...v1.0.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* put the starter under the MIT License ([6c6da20](https://github.com/geekitycom/11ty-mdweb/commit/6c6da20680a9ac9ef5999160b37cbe799f91b22f))
+
 ## [1.0.0](https://github.com/geekitycom/11ty-mdweb/compare/v0.1.0...v1.0.0) (2026-12-27)
 
 
