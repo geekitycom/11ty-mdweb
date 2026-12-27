@@ -516,6 +516,26 @@ static site cannot do the same thing, and where this starter adds to it:
   spec writes it. The CMS writes `https://`. Readers, mdbrowse among them,
   accept both.
 
+## Releases
+
+Versions follow [semantic versioning](https://semver.org), and
+[release-please](https://github.com/googleapis/release-please) makes them from
+[Conventional Commits](https://www.conventionalcommits.org). Each push to
+`main` updates a release pull request. Merging it writes `CHANGELOG.md`, tags
+the release and publishes it on GitHub.
+
+[SiteWomp](https://wompland.com) starts new sites from the newest release of
+one major version, so these are a breaking change (`feat!:` or `fix!:`):
+
+- moving `content/_data/site.json`, or changing the meaning of its keys
+- moving `content/posts/`, `content/pages/`, `content/wiki/` or
+  `content/uploads/`, or the `/uploads/` address
+- changing the meaning of a front matter key
+- renaming the `build` script or the `_site` folder
+
+If you start your own site from this repository, delete `.github/` and
+`CHANGELOG.md`. They are only for the starter itself.
+
 ## Layout of the code
 
 | Path | What it does |

@@ -1,0 +1,43 @@
+# Tests every pull request and every push to main. After a push to main passes,
+# release-please keeps a release pull request open. Merging that pull request
+# tags the release, for example `v1.2.0`, and SiteWomp starts new sites from it.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  release-please:
+    needs: test
+    # A site that started from this repository has no releases of its own.
+    if: github.event_name == 'push' && github.repository == 'geekitycom/11ty-mdweb'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          config-file: .github/release-please-config.json
+          manifest-file: .github/release-please-manifest.json
