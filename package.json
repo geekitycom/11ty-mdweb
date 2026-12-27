@@ -2,6 +2,7 @@
   "name": "11ty-mdweb",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "An Eleventy starter for a Markdown-first, IndieWeb-ready static site.",
   "type": "module",
   "engines": {

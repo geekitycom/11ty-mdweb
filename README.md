@@ -564,3 +564,9 @@ If you start your own site from this repository, delete `.github/` and
 | `_includes/` | The HTML theme. |
 | `test/site.test.js` | Checks the built site. |
 | `test/theme.test.js` | Checks the themes' contrast and that templates use only tokens. |
+
+## License
+
+The code is under the [MIT License](LICENSE). Anyone may use, change and share
+it. In a site that started from this repository, the license covers the
+starter's code and theme, not what you write in `content/`.
