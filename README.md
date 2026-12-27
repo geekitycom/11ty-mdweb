@@ -403,15 +403,15 @@ prints a warning. Only the selected theme is in the built stylesheet.
 
 ### Light and dark mode
 
-The page follows the reader's system setting. The **Mode** button in the
-header names the current mode and steps through System, the opposite of the
-system setting, and then the same mode as the system setting, so each click
-but the last changes the page. Light and dark override the system setting with
-`data-mode="light"` or `data-mode="dark"` on `<html>` and save the choice in
-`localStorage`. System removes both. A script in the head applies the saved
-choice before the first paint. Without JavaScript, the page follows the system
-setting and hides the button. Tailwind's `dark:` variant
-follows the same rule.
+The page follows the reader's system setting, or is light when there is none.
+The button in the header shows a sun in light mode and a moon in dark mode, and
+a click switches between the two. A mode that differs from the system setting
+is set as `data-mode="light"` or `data-mode="dark"` on `<html>` and saved in
+`localStorage`. When the two match again, after a click or because the system
+setting changed, both are removed and the page follows the system. A script in
+the head applies the saved choice before the first paint. Without JavaScript,
+the page follows the system setting and hides the button. Tailwind's `dark:`
+variant follows the same rule.
 
 ### Making a color theme
 
@@ -431,7 +431,7 @@ contrast in both modes:
 | --- | --- |
 | `--fg`, `--muted` and `--accent` on `--bg` and on `--surface` | 4.5:1 |
 | `--border` and `--focus` on `--bg` | 3:1 |
-| The mode button's text on its background, pressed and not pressed | 4.5:1 |
+| The mode button's icon on its background | 4.5:1 |
 
 The test reads the button's colors from its classes in `base.njk`. A second
 test fails when a template, `style.css` or `mode.js` uses a Tailwind palette
@@ -540,7 +540,7 @@ static site cannot do the same thing, and where this starter adds to it:
 | `lib/style.js` | Picks the color theme and compiles the stylesheet with Tailwind. |
 | `assets/style.css` | The Tailwind source: tokens, dark mode and element defaults. |
 | `assets/themes/` | The color themes, one file each. |
-| `assets/mode.js` | The mode button: system, light or dark. |
+| `assets/mode.js` | The mode button: light or dark, saved only when it differs from the system. |
 | `_includes/` | The HTML theme. |
 | `test/site.test.js` | Checks the built site. |
 | `test/theme.test.js` | Checks the themes' contrast and that templates use only tokens. |
