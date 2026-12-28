@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2](https://github.com/geekitycom/11ty-mdweb/compare/v1.0.1...v1.0.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* update Eleventy and postcss-selector-parser to clear security alerts ([757c110](https://github.com/geekitycom/11ty-mdweb/commit/757c11084e7dc37b41a262838fd5720a2081e77c))
+* update Eleventy and postcss-selector-parser to clear security alerts ([c79ced1](https://github.com/geekitycom/11ty-mdweb/commit/c79ced129d33f6d66e4f46b25f773af935b70cc3))
+
 ## [1.0.1](https://github.com/geekitycom/11ty-mdweb/compare/v1.0.0...v1.0.1) (2026-12-27)
 
 
