@@ -64,6 +64,22 @@ The build follows these rules:
 The theme lives in `_includes/` beside `content/`, not inside it, so
 `content/` holds nothing but content.
 
+### Site icon
+
+`icon` in `content/_data/site.json` is the path of a picture that stands for
+the site:
+
+```json
+{ "icon": "/uploads/2026/09/avatar.svg" }
+```
+
+Every page names it as its favicon, and the site's feeds carry it as their
+picture. Without it, pages name no favicon and the RSS feed carries
+`person.photo`. Without a `person.photo`, the icon is also the author's photo.
+
+Use a square picture. Browsers take SVG and PNG. The RSS specification allows
+only PNG, JPEG and GIF, so some feed readers do not show an SVG.
+
 ### Front matter
 
 The build reads these front matter keys:
