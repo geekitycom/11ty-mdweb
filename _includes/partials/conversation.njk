@@ -16,7 +16,7 @@
 </li>
 {%- endmacro %}
 {%- set talk = entry.conversation %}
-{%- if talk.counts.total or settings.indieweb.webmention %}
+{%- if talk.counts.total %}
 <section class="mt-12 border-t-2 border-border pt-4" id="responses" aria-labelledby="responses-heading">
   <h2 id="responses-heading">Responses</h2>
   {%- for group in [{ label: "Likes", class: "p-like", people: talk.likes }, { label: "Reposts", class: "p-repost", people: talk.boosts }, { label: "Mentions", class: "p-mention", people: talk.mentions }] %}
@@ -33,13 +33,16 @@
   <h3>{{ talk.counts.replies | plural({ one: "One reply", other: "# replies" }) }}</h3>
   <ol class="list-decimal pl-5 *:my-4">{% for entry in talk.replies %}{{ reply(entry) }}{% endfor %}</ol>
   {%- endif %}
-  {%- if settings.indieweb.webmention %}
-  <form class="mt-6 grid gap-2" action="{{ settings.indieweb.webmention }}" method="post">
-    <label for="webmention-source">Wrote a reply on your own site? Send its URL as a <a href="https://indieweb.org/Webmention">webmention</a>.</label>
+</section>
+{%- endif %}
+{%- if settings.indieweb.webmention %}
+<details class="{{ 'mt-6' if talk.counts.total else 'mt-12' }} text-[0.9rem]">
+  <summary class="cursor-pointer text-muted">Replied on your own site? Send a webmention</summary>
+  <form class="mt-3 grid gap-2" action="{{ settings.indieweb.webmention }}" method="post">
+    <label for="webmention-source">The address of your reply, which is sent as a <a href="https://indieweb.org/Webmention">webmention</a>.</label>
     <input id="webmention-source" class="border border-border bg-bg p-2 text-fg placeholder:text-muted" type="url" name="source" required placeholder="https://your.site/reply/">
     <input type="hidden" name="target" value="{{ entry.absoluteUrl }}">
     <button class="cursor-pointer justify-self-start border border-fg bg-fg p-2 text-bg" type="submit">Send webmention</button>
   </form>
-  {%- endif %}
-</section>
+</details>
 {%- endif %}
