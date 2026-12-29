@@ -143,6 +143,16 @@ test('posts carry h-entry markup with the author as an h-card', () => {
   assert.match(article, /class="p-like h-cite"/, 'likes are inside the h-entry');
 });
 
+test('stored webmentions show under their post in HTML and in Markdown', () => {
+  const post = '/2026/09/hello-markdown-web/';
+  const html = read(join(SITE, post, 'index.html'));
+  const { text } = markdownAt(markdownAlternate(html, new URL(post, BASE).href));
+  for (const [version, content] of [['HTML', html], ['Markdown', text]]) {
+    assert.match(content, /Grace Example/, `the ${version} version lacks the reply`);
+    assert.match(content, /Lin Example/, `the ${version} version lacks the like`);
+  }
+});
+
 test('the home page is an h-feed with a representative h-card', () => {
   const html = read(join(SITE, 'index.html'));
   assert.match(html, /class="h-feed"/);

@@ -129,7 +129,7 @@ Most of this works with no setup. Settings go in `content/_data/site.json`.
 | h-feed | Every listing is an `h-feed` of `h-entry` items. |
 | Webmention and pingback | When `indieweb.webmention` and `indieweb.pingback` are set, every page has a `rel="webmention"` and a `rel="pingback"` link. Each post also gets a form that sends a webmention by hand. See [Receiving webmentions](#receiving-webmentions). |
 | Showing webmentions | Set `WEBMENTION_IO_TOKEN` when you build. The build fetches your mentions from webmention.io and caches them for an hour in `.cache/`. Replies, likes, reposts and mentions show under each post as `h-cite`s. Without the token, the build does not fetch. |
-| Stored comments | Comments and webmentions stored in `content/_data/comments/{slug}.json` show the same way. The two sources are merged, and a source URL appears once. |
+| Stored comments | Comments and webmentions stored in `content/_data/comments/` show the same way. Each post has one file, named after its permalink as Geekity CMS names it: `/2026/09/hello/` is `2026-09-hello-{digits}.json`, where the digits are the first 16 of the permalink's SHA-256 in hex. Posts with the same slug in different months keep separate files. The two sources are merged, and a source URL appears once. |
 | IndieAuth | When set, the home page has `rel="indieauth-metadata"`, `rel="authorization_endpoint"` and `rel="token_endpoint"`. Use a hosted IndieAuth server. |
 | Backlinks | Each page lists the site's posts and pages that link to it. |
 | Feeds | RSS, Atom and JSON Feed, each linked with `rel="alternate"` from every page. |
