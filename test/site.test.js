@@ -6,6 +6,7 @@ import { test } from 'node:test';
 
 import { XMLValidator } from 'fast-xml-parser';
 
+import { documentMarkdown } from '../lib/markdown-representation.js';
 import { markdownAlternate } from './mdbrowse/alternate.js';
 import { parseRss } from './mdbrowse/feed.js';
 import { frontMatterFeeds, splitFrontMatter } from './mdbrowse/front-matter.js';
@@ -151,6 +152,20 @@ test('stored webmentions show under their post in HTML and in Markdown', () => {
     assert.match(content, /Grace Example/, `the ${version} version lacks the reply`);
     assert.match(content, /Lin Example/, `the ${version} version lacks the like`);
   }
+});
+
+test('the address of a stored webmention cannot end its link in Markdown', () => {
+  const address = 'https://eve.example/)![](https://track.example/a.png';
+  const eve = { author: { name: 'Eve', url: address }, url: address, published: '2026-09-02', replies: [] };
+  const doc = {
+    type: 'page', title: 'Hello', url: '/hello/', body: '', frontMatter: {}, head: { feeds: [] },
+    conversation: { likes: [eve], boosts: [], mentions: [], replies: [eve], counts: { replies: 1, total: 2 } },
+  };
+  const model = { markdownHref: () => undefined, rewriteLinks: (body) => body };
+  const settings = { title: 'Site', menus: {}, indieweb: { webmention: '' } };
+  const text = documentMarkdown(doc, model, settings, (date) => date);
+  assert.equal(text.split(`](<${address}>)`).length - 1, 3);
+  assert.equal(text.split(address).length - 1, 3);
 });
 
 test('the home page is an h-feed with a representative h-card', () => {
