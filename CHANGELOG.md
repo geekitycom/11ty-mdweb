@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.0.3](https://github.com/geekitycom/11ty-mdweb/compare/v1.0.2...v1.0.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* find stored comments by permalink, as Geekity CMS does ([#8](https://github.com/geekitycom/11ty-mdweb/issues/8)) ([8ab0491](https://github.com/geekitycom/11ty-mdweb/commit/8ab04914db031a5c40c671c07251886352c5aa66))
+* fold the webmention form into one line ([1de42a1](https://github.com/geekitycom/11ty-mdweb/commit/1de42a1a66f175ce59a4359e852795a5b5c98be1))
+* fold the webmention form into one line ([456b348](https://github.com/geekitycom/11ty-mdweb/commit/456b348592657975df07b789b1fc8e15750d7802))
+* keep the address of a comment inside its Markdown link ([1957992](https://github.com/geekitycom/11ty-mdweb/commit/1957992be114ff702e294d9f0306bfb373cd0a9a))
+* keep the address of a comment inside its Markdown link ([04f8e22](https://github.com/geekitycom/11ty-mdweb/commit/04f8e221125af2c7a58678cdbd606d127f6f46fe))
+
 ## [1.0.2](https://github.com/geekitycom/11ty-mdweb/compare/v1.0.1...v1.0.2) (2026-12-28)
 
 
