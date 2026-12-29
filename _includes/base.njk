@@ -12,6 +12,9 @@
   <script>try{var m=localStorage.getItem("mode"),s=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";if(m===s)localStorage.removeItem("mode");else if(m==="light"||m==="dark")document.documentElement.dataset.mode=m}catch(e){}</script>
   <link rel="stylesheet" href="/assets/style.css">
   <script src="/assets/mode.js" defer></script>
+  {%- if settings.iconPath %}
+  <link rel="icon" href="{{ settings.iconPath }}">
+  {%- endif %}
   {%- if head.description %}
   <meta name="description" content="{{ head.description }}">
   {%- endif %}
