@@ -80,6 +80,23 @@ picture. Without it, pages name no favicon and the RSS feed carries
 Use a square picture. Browsers take SVG and PNG. The RSS specification allows
 only PNG, JPEG and GIF, so some feed readers do not show an SVG.
 
+### Picture sizes
+
+A picture is as large as its file, up to the width of the text. A number at the
+end of its description gives it another width, in pixels, as in Obsidian:
+
+```md
+![A red kite|300](/uploads/2026/09/kite.jpg)
+![A red kite|300x200](/uploads/2026/09/kite.jpg)
+```
+
+The second one also sets the height, which stretches a picture of another
+shape. Pages and feeds show the size. The Markdown version of a page leaves it
+out, so that a reader gets only the description. Write `\|300` for a description
+that ends like that itself.
+
+Geekity CMS does not read sizes, and shows them as a part of the description.
+
 ### Front matter
 
 The build reads these front matter keys:
