@@ -288,6 +288,12 @@ The build asks webmention.io for up to 1,000 mentions in one request. A site
 with more than that shows only the first 1,000 the request returns, until the
 fetch is changed to read further pages.
 
+**When you move or copy a site, check `indieweb.webmention` in `site.json`.**
+It travels with the files, so the pages keep telling other sites to send
+webmentions to the old address. Clear it, or put in the new address. On
+SiteWomp, press **Take no more webmentions** before you move away, which
+clears it for you.
+
 ### Sending webmentions
 
 When a post links to another site, that site can be told with a webmention.
