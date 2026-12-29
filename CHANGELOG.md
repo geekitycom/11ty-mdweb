@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.0](https://github.com/geekitycom/11ty-mdweb/compare/v1.0.3...v1.1.0) (2026-12-29)
+
+
+### Features
+
+* read a picture's size from the end of its description ([468a308](https://github.com/geekitycom/11ty-mdweb/commit/468a308713d0412091b81281a8dce6c144afc363))
+* read a picture's size from the end of its description ([55ef0c0](https://github.com/geekitycom/11ty-mdweb/commit/55ef0c00e248e2ab8507a376df245bd71fde984f))
+* show the site icon as the favicon and in the feeds ([a7dd586](https://github.com/geekitycom/11ty-mdweb/commit/a7dd5869ae87f798b20cf6fcd7b18540e462b8a1))
+* show the site icon as the favicon and in the feeds ([5d90ce8](https://github.com/geekitycom/11ty-mdweb/commit/5d90ce8041946f7e032f5aab1b589b474904ffb7))
+
 ## [1.0.3](https://github.com/geekitycom/11ty-mdweb/compare/v1.0.2...v1.0.3) (2026-12-29)
 
 
